@@ -1,4 +1,4 @@
-# Peppol-utils 1.9.10 User Guide
+# Peppol-utils 1.9.11 User Guide
 
 Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, and look up the buyer's or seller's Peppol registration.
 
@@ -105,7 +105,7 @@ A result says what was published, not that delivery works. A lookup that fails (
 
 `Tools` > `Peppol code lists` opens the OpenPeppol code lists v9.7, which come with the app and need no internet: document types, participant identifier schemes (for example `0009` SIRET or `0208` Belgian KBO), processes, transport profiles and SPIS use cases.
 
-- Type in the search box to filter the list; every word must match. The lists next to it filter by state (`Active`, `Deprecated`, `Removed`) and, depending on the list, by category, community, country or scheme.
+- Type in the search box to filter the list; every word must match. The lists next to it filter by state (`Active`, `Deprecated`, `Removed`) and, depending on the list, by category, community, country or scheme. The country filter reads the code with its name, for example `DE - Germany`, and the details card names the country the same way, so searching for `germany` also finds the German schemes.
 - Select a row to see all its details. `Copy` (or `Ctrl+C` in the table) copies the code. A document type links to its processes, and a process to the document types that use it.
 - `Deprecated` means: do not use it for new documents; it is still accepted until it is removed.
 - `Esc` clears the search; press it again, or click `Close`, to go back to your invoice.
