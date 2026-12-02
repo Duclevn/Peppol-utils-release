@@ -1,4 +1,4 @@
-# Peppol-utils 1.9.12 User Guide
+# Peppol-utils 1.9.13 User Guide
 
 Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, and look up the buyer's or seller's Peppol registration.
 
@@ -21,7 +21,7 @@ Opening an invoice never validates it and never uses the network.
 
 Choose **Tools > Appearance > Dark** or **Light**. Light is the default. The sun or moon button at the right end of the top bar does the same: in Dark it shows a sun and switches to Light, in Light it shows a moon and switches to Dark. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen appearance returns when you turn it off.
 
-![The window with the Overview card and the invoice rendered from its XML.](docs/images/invoice-tab.png)
+![The window with the Overview and the invoice rendered from its XML.](docs/images/invoice-tab.png)
 
 The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each file you create with `Convert` is a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Under the row are two cards, and a third column when the Peppol lookup is open:
 
@@ -94,7 +94,7 @@ Look through the copy before you send it: text the rules keep, such as item name
 
 Check whether a participant is registered on the Peppol network.
 
-- Click `Peppol lookup` beside the Seller or Buyer in the `Overview` card, or type a participant ID such as `0225:123456789` in the top bar's lookup field (`Ctrl+L`).
+- Click `Peppol lookup` beside the Seller or Buyer in the `Overview`, or type a participant ID such as `0225:123456789` in the top bar's lookup field (`Ctrl+L`).
 - The panel checks Production and Test separately (each card says `Registered` or `Not registered`) and shows the invoice document types the participant publishes and their endpoints, plus the Business Card when there is one.
 
 ![The Peppol lookup panel showing a participant registered in Test, with its document types.](docs/images/peppol-lookup.png)
@@ -112,7 +112,7 @@ A result says what was published, not that delivery works. A lookup that fails (
 
 ## Privacy
 
-Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup. A lookup sends the participant identifier, to look it up: the one you type, or the electronic address of the seller or buyer when you use the `Peppol lookup` button of a party. Nothing else from the open invoice is sent. The app has no other online feature.
+Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup. A lookup sends the participant identifier, to look it up: the one you type, or the electronic address of the seller or buyer when you use the `Peppol lookup` button of a party. Nothing else from the open invoice is sent. The app has no other online feature. In the lookup panel, the shield at the end of the identifier field says the same: point at it or click it.
 
 To check that the certificates of a participant's SMP have not been revoked, a lookup also downloads the certificate revocation lists that those certificates name, for example from `c.pki.goog`. Certificate authorities publish these signed lists over plain HTTP (port 80) because an HTTPS download would itself need a revocation check, so the app cannot use HTTPS for them. The requests hold no invoice data, but the authority's server sees your IP address and the time of the lookup. If your firewall blocks port 80 to that host, the lookup can fail.
 
