@@ -1,6 +1,6 @@
 # Peppol-utils 2.0.0 User Guide
 
-Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, and look up the buyer's or seller's Peppol registration.
+Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, look up the buyer's or seller's Peppol registration, and search the Peppol Directory. It comes in a Light and a Dark theme.
 
 It opens a **Factur-X PDF** (a PDF that carries the invoice XML) or a standalone **`.xml`** invoice in CII or UBL syntax.
 
@@ -19,14 +19,18 @@ Opening an invoice never validates it and never uses the network.
 
 ## The window
 
-Choose **Tools > Appearance > Dark** or **Light**. Light is the default. The sun or moon button at the right end of the top bar does the same: in Dark it shows a sun and switches to Light, in Light it shows a moon and switches to Dark. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen appearance returns when you turn it off.
-
 ![The window with the Overview and the invoice rendered from its XML.](docs/images/invoice-tab.png)
 
 The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each file you create with `Convert` is a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Under the row are two cards, and a third column when the Peppol lookup is open:
 
 - `Overview`: invoice number, type, date, amounts, seller, buyer, and the detected format, profile and validation rules (VESID).
 - `Document`: has tabs `Original PDF` (a Factur-X file only), `XML` and `Visualize from XML`. A standalone XML opens on `Visualize from XML`. The PDF and the rendering show all pages in one column: scroll through them, and the arrows jump to the previous or next page. The zoom (`−`, percentage, `+`) is at the right of the tab row; above 100% the page grows past the card and scrolls sideways. On the `XML` tab the same row holds `Save` (enabled when there are unsaved changes, like `Ctrl+S`), `Pretty print`, `Copy` (the whole XML), Find and the text size of the XML. When the card is narrow, the page controls fold into `⋯` (`More page controls` for the PDF; for the rendering it also holds `Render again` and `Save PDF as…`). The `XML` tab's controls fold the same way into `More XML tools`: Find and Replace first, then the text size.
+
+## Light and Dark themes
+
+Peppol-utils has a Light theme (the default) and a Dark theme. To switch, click the moon button at the right end of the top bar, or choose **Tools > Appearance > Dark**. In Dark the button shows a sun and switches back to Light, as does **Tools > Appearance > Light**. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen theme returns when you turn it off.
+
+![The Dark theme, with a UBL invoice converted to CII.](docs/images/dark-theme.png)
 
 ## The XML tab
 
