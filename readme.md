@@ -1,4 +1,4 @@
-# Peppol-utils 2.0.0 User Guide
+# Peppol-utils 2.1.0 User Guide
 
 Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, look up the buyer's or seller's Peppol registration, and search the Peppol Directory. It comes in a Light and a Dark theme.
 
@@ -26,11 +26,15 @@ The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `C
 - `Overview`: invoice number, type, date, amounts, seller, buyer, and the detected format, profile and validation rules (VESID).
 - `Document`: has tabs `Original PDF` (a Factur-X file only), `XML` and `Visualize from XML`. A standalone XML opens on `Visualize from XML`. The PDF and the rendering show all pages in one column: scroll through them, and the arrows jump to the previous or next page. The zoom (`−`, percentage, `+`) is at the right of the tab row; above 100% the page grows past the card and scrolls sideways. On the `XML` tab the same row holds `Save` (enabled when there are unsaved changes, like `Ctrl+S`), `Pretty print`, `Copy` (the whole XML), Find and the text size of the XML. When the card is narrow, the page controls fold into `⋯` (`More page controls` for the PDF; for the rendering it also holds `Render again` and `Save PDF as…`). The `XML` tab's controls fold the same way into `More XML tools`: Find and Replace first, then the text size.
 
-## Light and Dark themes
+## Light, Dark and Christmas themes
 
-Peppol-utils has a Light theme (the default) and a Dark theme. To switch, click the moon button at the right end of the top bar, or choose **Tools > Appearance > Dark**. In Dark the button shows a sun and switches back to Light, as does **Tools > Appearance > Light**. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen theme returns when you turn it off.
+Peppol-utils has a Light theme (the default), a Dark theme and a Christmas theme. To switch, click the moon button at the right end of the top bar, or choose **Tools > Appearance > Dark**. In Dark the button shows a sun and switches back to Light, as does **Tools > Appearance > Light**. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen theme returns when you turn it off.
 
 ![The Dark theme, with a UBL invoice converted to CII.](docs/images/dark-theme.png)
+
+**Tools > Appearance > Christmas** is a festive version of the Light theme: a cranberry top bar with frosted pines, gold bells and Santa's sleigh, pine-green accents on a warm snow-white ground, gold `Validate` and `Open invoice` buttons, a string of lights over the status bar and, while no invoice is open, a winter scene with a snowman. Error, warning and success colours are the same as in Light. Snow falls in the top bar and on the start screen; turn it off with **Tools > Appearance > Falling snow**. The snow moves only when Windows' *Animation effects* are on (**Settings > Accessibility > Visual effects**) and stays still otherwise, and it pauses while the window is minimized or another window is in front. The moon button switches from Christmas to Dark, and the sun back to Christmas; **Tools > Appearance > Light** ends it.
+
+![The Christmas theme, with a UBL invoice validated.](docs/images/christmas-theme.png)
 
 ## The XML tab
 
@@ -115,7 +119,7 @@ A result says what was published, not that delivery works. A lookup or search th
 
 ## Peppol code lists
 
-`Tools` > `Peppol code lists` opens the OpenPeppol code lists v9.7, which come with the app and need no internet: document types, participant identifier schemes (for example `0009` SIRET or `0208` Belgian KBO), processes, transport profiles and SPIS use cases.
+`Tools` > `Peppol code lists` opens the OpenPeppol code lists v9.8, which come with the app and need no internet: document types, participant identifier schemes (for example `0009` SIRET or `0208` Belgian KBO), processes, transport profiles and SPIS use cases.
 
 - Type in the search box to filter the list; every word must match. The lists next to it filter by state (`Active`, `Deprecated`, `Removed`) and, depending on the list, by category, community, country or scheme. The country filter reads the code with its name, for example `DE - Germany`, and the details card names the country the same way, so searching for `germany` also finds the German schemes.
 - Select a row to see all its details. `Copy` (or `Ctrl+C` in the table) copies the code. A document type links to its processes, and a process to the document types that use it.
