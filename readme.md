@@ -1,4 +1,4 @@
-# Peppol-utils 1.9.15 User Guide
+# Peppol-utils 2.0.0 User Guide
 
 Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, and look up the buyer's or seller's Peppol registration.
 
@@ -90,16 +90,24 @@ To share an invoice without its personal or commercial data, for example in a bu
 
 Look through the copy before you send it: text the rules keep, such as item names, is not replaced, so a name written there stays.
 
-## Peppol lookup
+## Peppol lookup and Directory search
 
-Check whether a participant is registered on the Peppol network.
+Check whether a participant is registered on the Peppol network, or find one by name.
 
-- Click `Peppol lookup` beside the Seller or Buyer in the `Overview`, or type a participant ID such as `0225:123456789` in the top bar's lookup field (`Ctrl+L`).
-- The panel checks Production and Test separately (each card says `Registered` or `Not registered`) and shows the invoice document types the participant publishes and their endpoints, plus the Business Card when there is one.
+- Click `Peppol lookup` beside the Seller or Buyer in the `Overview`, or type in the top bar's `Search Peppol` field (`Ctrl+L`) and press Enter.
+- A participant ID such as `0225:123456789` is looked up live. The panel checks Production and Test separately (each card says `Registered` or `Not registered`) and shows the invoice document types the participant publishes and their endpoints, plus the Business Card when there is one.
+- Any other text, such as a company name or a VAT number, searches the Peppol Directory: directory.peppol.eu for Production and test-directory.peppol.eu for Test. `All countries` and `Receives invoices` under the field narrow the search, and changing one runs the search on the screen again with the same text; new text in the field waits for Enter or Search. Each result shows the country, the published name, the participant ID, whether it lists a Peppol BIS Billing invoice and how many document types it lists; the copy button beside it copies the participant ID, and a check mark and a `Copied` note at the foot of the panel confirm it. `Show 20 more` loads the next results; the Directory serves the first 1,000 of a search.
+- Click a result to look it up live. `‹ Directory results for …` takes you back to the list without searching again.
+- When a participant ID is registered on neither network, `Search the Peppol Directory for …` searches its value: the participant may be registered under another scheme.
+- A Seller or Buyer without a usable participant ID shows `Search Directory` instead of `Peppol lookup` when the invoice gives its name. It puts the name in the field; nothing is sent until you press Search.
+
+Directory results are what participants last published to the Directory, which can lag behind their SMP, and not every participant publishes there. The results say so. For live data, open a result or look up the exact participant ID.
+
+![The Peppol lookup panel showing Peppol Directory results for "Peppol", with the note that they come from the Directory.](docs/images/peppol-directory-search.png)
 
 ![The Peppol lookup panel showing a participant registered in Test, with its document types.](docs/images/peppol-lookup.png)
 
-A result says what was published, not that delivery works. A lookup that fails (no internet, a firewall) is not the same as an unregistered participant: try again. Every lookup queries the network again; nothing is cached. A firewall that blocks the plain HTTP downloads of certificate revocation lists (see Privacy) can also make a lookup fail.
+A result says what was published, not that delivery works. A lookup or search that fails (no internet, a firewall) is not the same as an unregistered participant: try again. When the Directory asks you to wait, the panel says when to search again. Every lookup queries the network again; nothing is cached. A firewall that blocks the plain HTTP downloads of certificate revocation lists (see Privacy) can also make a lookup fail.
 
 ## Peppol code lists
 
@@ -112,7 +120,7 @@ A result says what was published, not that delivery works. A lookup that fails (
 
 ## Privacy
 
-Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup. A lookup sends the participant identifier, to look it up: the one you type, or the electronic address of the seller or buyer when you use the `Peppol lookup` button of a party. Nothing else from the open invoice is sent. The app has no other online feature. In the lookup panel, the shield at the end of the identifier field says the same: point at it or click it.
+Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup or a Peppol Directory search. A lookup sends the participant identifier, to look it up: the one you type, or the electronic address of the seller or buyer when you use the `Peppol lookup` button of a party. The Peppol SML is asked, through DNS, for a name made from a hash of the identifier, and the participant's SMP receives the identifier. A Directory search sends what you typed in the field, with the country and `Receives invoices` filters, to the Peppol Directory (directory.peppol.eu and test-directory.peppol.eu). `Search Directory` on a party only puts its name in the field; nothing is sent until you press Search. Nothing else from the open invoice is sent. The app has no other online feature. In the lookup panel, the shield at the end of the field says the same: point at it or click it.
 
 To check that the certificates of a participant's SMP have not been revoked, a lookup also downloads the certificate revocation lists that those certificates name, for example from `c.pki.goog`. Certificate authorities publish these signed lists over plain HTTP (port 80) because an HTTPS download would itself need a revocation check, so the app cannot use HTTPS for them. The requests hold no invoice data, but the authority's server sees your IP address and the time of the lookup. If your firewall blocks port 80 to that host, the lookup can fail.
 
@@ -127,7 +135,7 @@ Peppol-utils is free to use, for personal and commercial purposes. It is license
 | `Ctrl+O` / `Ctrl+S` | Open / save |
 | `F5` or `Ctrl+Enter` | Validate |
 | `Ctrl+F` / `Ctrl+H` | Search / search and replace in the XML |
-| `Ctrl+L` | Peppol lookup field |
+| `Ctrl+L` | Peppol search field |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Larger / smaller / normal interface |
 | `Esc` | Cancel the running operation |
 
