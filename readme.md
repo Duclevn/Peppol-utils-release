@@ -1,6 +1,6 @@
-# Peppol-utils 2.1.0 User Guide
+# Peppol-utils 2.1.1 User Guide
 
-Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, look up the buyer's or seller's Peppol registration, and search the Peppol Directory. It comes in a Light and a Dark theme.
+Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, look up the buyer's or seller's Peppol registration, and search the Peppol Directory.
 
 It opens a **Factur-X PDF** (a PDF that carries the invoice XML) or a standalone **`.xml`** invoice in CII or UBL syntax.
 
@@ -19,6 +19,8 @@ Opening an invoice never validates it and never uses the network.
 
 ## The window
 
+On Windows, the app icon, File, Tools and About menus, Peppol search field and window buttons share one title bar. Drag an empty part of the bar to move the window, or double-click it to maximize or restore the window.
+
 ![The window with the Overview and the invoice rendered from its XML.](docs/images/invoice-tab.png)
 
 The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each file you create with `Convert` is a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Under the row are two cards, and a third column when the Peppol lookup is open:
@@ -26,25 +28,25 @@ The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `C
 - `Overview`: invoice number, type, date, amounts, seller, buyer, and the detected format, profile and validation rules (VESID).
 - `Document`: has tabs `Original PDF` (a Factur-X file only), `XML` and `Visualize from XML`. A standalone XML opens on `Visualize from XML`. The PDF and the rendering show all pages in one column: scroll through them, and the arrows jump to the previous or next page. The zoom (`−`, percentage, `+`) is at the right of the tab row; above 100% the page grows past the card and scrolls sideways. On the `XML` tab the same row holds `Save` (enabled when there are unsaved changes, like `Ctrl+S`), `Pretty print`, `Copy` (the whole XML), Find and the text size of the XML. When the card is narrow, the page controls fold into `⋯` (`More page controls` for the PDF; for the rendering it also holds `Render again` and `Save PDF as…`). The `XML` tab's controls fold the same way into `More XML tools`: Find and Replace first, then the text size.
 
-## Light, Dark and Christmas themes
+## Light, Dark and Xmas themes
 
-Peppol-utils has a Light theme (the default), a Dark theme and a Christmas theme. To switch, click the moon button at the right end of the top bar, or choose **Tools > Appearance > Dark**. In Dark the button shows a sun and switches back to Light, as does **Tools > Appearance > Light**. The window changes immediately and remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on and your chosen theme returns when you turn it off.
+The button in the bottom-right corner shows the current theme. **Light** has a sun, **Dark** has a moon and **Xmas** has a tree. Click to cycle through them in that order, or choose one directly under **Tools > Appearance**. Light is the default. The window remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on: the button then reads **High Contrast** and rests, and your chosen theme returns when you turn High Contrast off.
 
 ![The Dark theme, with a UBL invoice converted to CII.](docs/images/dark-theme.png)
 
-**Tools > Appearance > Christmas** is a festive version of the Light theme: a cranberry top bar with frosted pines, gold bells and Santa's sleigh, pine-green accents on a warm snow-white ground, gold `Validate` and `Open invoice` buttons, a string of lights over the status bar and, while no invoice is open, a winter scene with a snowman. Error, warning and success colours are the same as in Light. Snow falls in the top bar and on the start screen; turn it off with **Tools > Appearance > Falling snow**. The snow moves only when Windows' *Animation effects* are on (**Settings > Accessibility > Visual effects**) and stays still otherwise, and it pauses while the window is minimized or another window is in front. The moon button switches from Christmas to Dark, and the sun back to Christmas; **Tools > Appearance > Light** ends it.
+**Tools > Appearance > Xmas** is a festive version of the Light theme: a cranberry top bar with frosted pines, gold bells and Santa's sleigh, pine-green accents on a warm snow-white ground, gold `Validate` and `Open invoice` buttons, a string of lights over the status bar and, while no invoice is open, a winter scene with a snowman. Error, warning and success colours are the same as in Light. Snow falls in the top bar and on the start screen; turn it off with **Tools > Appearance > Falling snow**. The snow moves only when Windows' *Animation effects* are on (**Settings > Accessibility > Visual effects**) and stays still otherwise, and it pauses while the window is minimized or another window is in front.
 
-![The Christmas theme, with a UBL invoice validated.](docs/images/christmas-theme.png)
+![The Xmas theme, with a UBL invoice validated.](docs/images/christmas-theme.png)
 
 ## The XML tab
 
 `Visualize from XML` draws the invoice from its XML as a readable PDF: header, seller and buyer, invoice lines, VAT breakdown, totals and payment details (with a payment QR code when the XML has a bank account). Labels and country names are in English, and dates read like `19 Aug 2025`. Characters outside the Latin, Greek and Cyrillic scripts, such as Japanese or Arabic, show as `?` in the rendering; the XML itself is unchanged.
 
-The `XML` tab of the Document card holds the invoice XML. Edit it directly, save your changes with `Save` (or `Ctrl+S`), indent it with `Pretty print`, search with `Ctrl+F` (the search bar floats over the top right corner of the editor and does not move the text), or copy it all with `Copy`. `Ctrl+H`, or the arrow to the left of the search field, adds a `Replace` field: `Replace` changes the selected match and moves to the next one (the first press only selects the next match), and `Replace all` changes every match at once, so one `Ctrl+Z` undoes it. Searching ignores upper and lower case, and the replacement is put in exactly as typed. The Replace controls are off while the XML cannot be edited. Edits stay unsaved until you save (see below), and `Visualize from XML` shows how your edits render.
+The `XML` tab of the Document card holds the invoice XML. Edit it directly, save your changes with `Save` (or `Ctrl+S`), indent it with `Pretty print`, search with `Ctrl+F` (the search bar floats over the top right corner of the editor and does not move the text), or copy it all with `Copy`. `Ctrl+H`, or the arrow to the left of the search field, adds a `Replace` field: `Replace` changes the selected match and moves to the next one (the first press only selects the next match), and `Replace all` changes every match at once, so one `Ctrl+Z` undoes it. Searching ignores upper and lower case, and the replacement is put in exactly as typed. The Replace controls are off while the XML cannot be edited. Edits stay unsaved until you save (see below), and `Visualize from XML` shows how your edits render: after an edit it draws the invoice again from the XML as it is now, so `Save PDF as…` never saves an older version. `Ctrl+Z` undoes your edits, never back to another invoice you had open.
 
 ## Validate
 
-Click `Validate`, or press `F5`. Its arrow picks the rule set:
+Click `Validate`, or press `F5`. It validates the document whose tab is selected in the top row: your invoice, or a result of `Convert`. Each document keeps its own result, and selecting its tab shows it again. Its arrow picks the rule set:
 
 - `Auto`: the rules that the invoice declares for its syntax and profile, for example EN 16931, Factur-X, XRechnung or Peppol BIS. France PPF Flux 1 and Flux 10 documents are checked here too.
 - `France CTC`: the `Auto` rules plus the latest France CTC rule set.
@@ -58,32 +60,32 @@ The result appears in the validation line at the bottom: `Passed`, `Passed with 
 ![The validation drawer listing findings in a table.](docs/images/validation-drawer.png)
 
 - The drawer is a table with one line per finding: its rule ID, message, element and XML line. With several validation sets (for example France CTC) the findings are grouped under one header per set. The chips `All`, errors and warnings filter the list.
-- Select a finding (click it, or use the arrow keys) and the XML tab opens on its line, with a **finding card** under it, marked by a red bar on its left for an error and a yellow one for a warning: the full message, the element, the allowed values when the validator gives them, and `Technical details` (collapsed) for the validator's own data. `F8` and `Shift+F8` go to the next and previous finding, `Enter` moves into the card, and `Esc` closes it. A finding that has no place in the XML opens under its row instead, with a note saying why.
+- On the original invoice tab, select a finding (click it, or use the arrow keys) and the XML tab opens on its line, with a **finding card** under it, marked by a red bar on its left for an error and a yellow one for a warning: the full message, the element, the allowed values when the validator gives them, and `Technical details` (collapsed) for the validator's own data. `F8` and `Shift+F8` go to the next and previous finding, `Enter` moves into the card, and `Esc` closes it. A finding that has no place in the XML opens under its row instead, with a note saying why.
 - `Copy report` and `Copy finding` put the text on the clipboard.
-- After you edit the XML, the result is marked `Out of date` until you validate again. After you save, the drawer shows the result of the save's own check (the `Auto` rules, run on the XML that was written), and its findings still lead to their lines.
+- After any edit to the XML, even one you undo, the result is marked `Out of date` until you validate again. A restored report also shows `Out of date` if it used a different validation profile. After you save the original invoice, the drawer shows the result of the save's own check (the `Auto` rules, run on the XML that was written), and its findings still lead to their lines.
 
 ### A missing element
 
-When a finding is about a business term that is not in the XML (for example `BT-27 Seller name`), the XML tab shows a **ghost line** where that element belongs: a line outside the text with the expected start tag and `Missing: BT-27 Seller name · BR-06`. It is light red for an error and light yellow when only warnings point there; the `Missing` tag in the drawer and on the card takes the same colour. Selecting the finding puts its card under that line. Nothing is added to your XML.
+On the original invoice tab, when a finding is about a business term that is not in the XML (for example `BT-27 Seller name`), the XML tab shows a **ghost line** where that element belongs: a line outside the text with the expected start tag and `Missing: BT-27 Seller name · BR-06`. It is light red for an error and light yellow when only warnings point there; the `Missing` tag in the drawer and on the card takes the same colour. Selecting the finding puts its card under that line. Nothing is added to your XML.
 
 ![A ghost line for the missing seller name (BT-27), with the finding in the drawer.](docs/images/missing-element-ghost-line.png)
 
 ## Convert
 
-The `Convert` menu works on the current XML, including unsaved edits. Each result opens in its own tab; your invoice is not changed.
+The `Convert` menu works on the XML of the selected tab, including unsaved edits. Each result opens in its own tab; your invoice is not changed.
 
 - `UBL to CII` and `CII to UBL` change the syntax.
 
-An item that cannot run for the open XML is greyed out and says why. In a result tab, use `Pretty print`, `Save as...` or `Close tab`. `Save as...` never writes over your invoice or another file open in the app.
+An item that cannot run for the selected XML is greyed out and says why. In a result tab, use `Pretty print`, `Save as...` or `Close tab`, and `Validate` checks the result itself; select a finding to highlight its XML location, or place the caret where a missing element belongs. Read the message in the drawer. Finding cards and ghost lines are available only on the original invoice tab. Saving a result keeps its existing validation report and stale status. `Ctrl+S` (`File > Save changes`) asks where to save a result the first time and then saves to that file; `Save as...` always asks. Neither ever writes over your invoice or another file open in the app.
 
 ## Save
 
-Click `Save changes`, or press `Ctrl+S`. The app asks `Replace the original invoice?`; choose `Save changes` to replace it, or `Cancel`. To keep the original and write a copy, use `File > Save as…` instead. Saving makes no backup, so keep your own copy of important invoices.
+With your invoice's tab selected, click `Save changes`, or press `Ctrl+S`. The app asks `Replace the original invoice?`; choose `Save changes` to replace it, or `Cancel`. To keep the original and write a copy, use `File > Save as…` instead. Saving makes no backup, so keep your own copy of important invoices.
 
 Saving is strict:
 
 - The XML is validated first with the `Auto` rules. For a PDF, the XML is put back into the PDF and the rewritten PDF is checked again before it replaces the original.
-- If the XML has errors, the app lists them and offers `Review findings`, `Save anyway` or `Cancel`. `Save anyway` is possible only when the XML is well-formed and the PDF container stays valid.
+- If the XML has errors, the app lists them and offers `Review findings`, `Save anyway` or `Cancel`. For a Factur-X PDF, `Save anyway` is possible only when the XML is well-formed and the PDF container stays valid. For a standalone XML file, `Save anyway` writes your XML as it is, even when it is not well-formed (useful for test files); the app cannot open such a file again, so keep it open until it is fixed.
 - If the file cannot be saved safely, the original is left as it was.
 
 If only the PDF's Factur-X container is invalid, open the drawer and choose `⋯` > `Repair PDF container…`. It writes a separate `-repaired.pdf`.
@@ -94,8 +96,7 @@ To share an invoice without its personal or commercial data, for example in a bu
 
 - Names, addresses, contacts, identifiers, bank accounts, document numbers, references and notes are replaced by `ANONYMIZED` values. Amounts, tax rates, currencies, countries, dates, quantities, item names and the profile stay, so the copy validates like the original.
 - An XML invoice (CII or UBL) is saved as XML. A Factur-X PDF is saved as a new Factur-X PDF whose page is drawn from the anonymized XML; the original pages are not kept, because they show the real names. Choose `XML invoice (*.xml)` in the save dialog to save only the anonymized XML.
-- The copy never replaces the open invoice. If any original name, address or identifier would remain, no copy is made.
-
+- The copy never replaces the open invoice. Before it writes, the app checks that no name, address or identifier it replaced is still in the copy as a whole value, and makes no copy if one is.
 Look through the copy before you send it: text the rules keep, such as item names, is not replaced, so a name written there stays.
 
 ## Peppol lookup and Directory search
@@ -123,6 +124,7 @@ A result says what was published, not that delivery works. A lookup or search th
 
 - Type in the search box to filter the list; every word must match. The lists next to it filter by state (`Active`, `Deprecated`, `Removed`) and, depending on the list, by category, community, country or scheme. The country filter reads the code with its name, for example `DE - Germany`, and the details card names the country the same way, so searching for `germany` also finds the German schemes.
 - Select a row to see all its details. `Copy` (or `Ctrl+C` in the table) copies the code. A document type links to its processes, and a process to the document types that use it.
+- `Ctrl+Tab` and `Ctrl+Shift+Tab` move to the next or previous list, and `Ctrl+F` goes to the list's search box. `Esc` clears a search that has text, then closes the page.
 - `Deprecated` means: do not use it for new documents; it is still accepted until it is removed.
 - `Esc` clears the search; press it again, or click `Close`, to go back to your invoice.
 
