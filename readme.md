@@ -8,9 +8,9 @@ It opens a **Factur-X PDF** (a PDF that carries the invoice XML) or a standalone
 
 The Microsoft Store version, the Windows installer and the universal JAR are the same app.
 
-1. **Microsoft Store (recommended for Windows x64).** Install Peppol-utils from the Store. The Store handles updates. No Java is needed.
+1. **Microsoft Store (recommended for Windows x64).** Install [Peppol-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). Microsoft Store handles updates. No Java is needed.
 
-   <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+   <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
 
 2. **Windows x64 installer.** Download `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) and run it. Start Peppol-utils from the Start menu. No Java is needed.
 3. **Universal JAR.** Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). With Java 25 or newer, run `java -jar peppol-utils-<version>.jar`. It runs on Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon.
@@ -23,11 +23,11 @@ Opening an invoice never validates it and never uses the network.
 
 ## The window
 
-On Windows, the app icon, File, Tools and About menus, Peppol search field and window buttons share one title bar. Drag an empty part of the bar to move the window, or double-click it to maximize or restore the window.
+On Windows systems that support the combined title bar, the app icon, File, Tools and About menus, Peppol search field and window buttons share one bar. Drag an empty part of the bar to move the window, or double-click it to maximize or restore the window.
 
 ![The window with the Overview and the invoice rendered from its XML.](docs/images/invoice-tab.png)
 
-The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each file you create with `Convert` is a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Under the row are two cards, and a third column when the Peppol lookup is open:
+The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each result you create with `Convert` gets a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Below the row are the Overview and Document panels. With the Peppol lookup open, it sits beside the Document panel in a wide window and takes its place in a narrow window.
 
 - `Overview`: invoice number, type, date, amounts, seller, buyer, and the detected format, profile and validation rules (VESID).
 - `Document`: has tabs `Original PDF` (a Factur-X file only), `XML` and `Visualize from XML`. A standalone XML opens on `Visualize from XML`. The PDF and the rendering show all pages in one column: scroll through them, and the arrows jump to the previous or next page. The zoom (`−`, percentage, `+`) is at the right of the tab row; above 100% the page grows past the card and scrolls sideways. On the `XML` tab the same row holds `Save` (enabled when there are unsaved changes, like `Ctrl+S`), `Pretty print`, `Copy` (the whole XML), Find and the text size of the XML. When the card is narrow, the page controls fold into `⋯` (`More page controls` for the PDF; for the rendering it also holds `Render again` and `Save PDF as…`). The `XML` tab's controls fold the same way into `More XML tools`: Find and Replace first, then the text size.
@@ -44,7 +44,7 @@ The button in the bottom-right corner shows the current theme. **Light** has a s
 
 ## The XML tab
 
-`Visualize from XML` draws the invoice from its XML as a readable PDF: header, seller and buyer, invoice lines, VAT breakdown, totals and payment details (with a payment QR code when the XML has a bank account). Labels and country names are in English, and dates read like `19 Aug 2025`. Characters outside the Latin, Greek and Cyrillic scripts, such as Japanese or Arabic, show as `?` in the rendering; the XML itself is unchanged.
+`Visualize from XML` draws the invoice from its XML as a readable PDF with the header, seller and buyer, invoice lines, VAT breakdown, totals and payment details. The PDF can include a payment QR code when the XML has the required payment details. Labels and country names are in English, and dates read like `19 Aug 2025`. Characters outside the Latin, Greek and Cyrillic scripts, such as Japanese or Arabic, show as `?` in the rendering. The XML itself is unchanged.
 
 The `XML` tab of the Document card holds the invoice XML. Edit it directly, save your changes with `Save` (or `Ctrl+S`), indent it with `Pretty print`, search with `Ctrl+F` (the search bar floats over the top right corner of the editor and does not move the text), or copy it all with `Copy`. `Ctrl+H`, or the arrow to the left of the search field, adds a `Replace` field: `Replace` changes the selected match and moves to the next one (the first press only selects the next match), and `Replace all` changes every match at once, so one `Ctrl+Z` undoes it. Searching ignores upper and lower case, and the replacement is put in exactly as typed. The Replace controls are off while the XML cannot be edited. Edits stay unsaved until you save (see below), and `Visualize from XML` shows how your edits render: after an edit it draws the invoice again from the XML as it is now, so `Save PDF as…` never saves an older version. `Ctrl+Z` undoes your edits, never back to another invoice you had open.
 
@@ -84,7 +84,7 @@ An item that cannot run for the selected XML is greyed out and says why. In a re
 
 ## Save
 
-With your invoice's tab selected, click `Save changes`, or press `Ctrl+S`. The app asks `Replace the original invoice?`; choose `Save changes` to replace it, or `Cancel`. To keep the original and write a copy, use `File > Save as…` instead. Saving makes no backup, so keep your own copy of important invoices.
+With your invoice's tab selected, choose `File > Save changes`, click `Save` in the XML tab, or press `Ctrl+S`. The app asks `Replace the original invoice?`. Choose `Save changes` to replace it, or `Cancel`. To keep the original and write a copy, use `File > Save as…`. Saving makes no backup, so keep your own copy of important invoices.
 
 Saving is strict:
 
@@ -96,9 +96,9 @@ If only the PDF's Factur-X container is invalid, open the drawer and choose `⋯
 
 ## Save an anonymized copy
 
-To share an invoice without its personal or commercial data, for example in a bug report, choose `Tools` > `Save anonymized copy…` and pick where to save it.
+To prepare an anonymized invoice for sharing, for example in a bug report, choose `Tools` > `Save anonymized copy…` and pick where to save it.
 
-- Names, addresses, contacts, identifiers, bank accounts, document numbers, references and notes are replaced by `ANONYMIZED` values. Amounts, tax rates, currencies, countries, dates, quantities, item names and the profile stay, so the copy validates like the original.
+- Names, addresses, contacts, identifiers, bank accounts, document numbers, references and notes are replaced by placeholder values. Amounts, tax rates, currencies, countries, dates, quantities, item names and the profile stay. Validation findings can change after anonymization.
 - An XML invoice (CII or UBL) is saved as XML. A Factur-X PDF is saved as a new Factur-X PDF whose page is drawn from the anonymized XML; the original pages are not kept, because they show the real names. Choose `XML invoice (*.xml)` in the save dialog to save only the anonymized XML.
 - The copy never replaces the open invoice. Before it writes, the app checks that no name, address or identifier it replaced is still in the copy as a whole value, and makes no copy if one is.
 Look through the copy before you send it: text the rules keep, such as item names, is not replaced, so a name written there stays.
@@ -109,7 +109,7 @@ Check whether a participant is registered on the Peppol network, or find one by 
 
 - Click `Peppol lookup` beside the Seller or Buyer in the `Overview`, or type in the top bar's `Search Peppol` field (`Ctrl+L`) and press Enter.
 - A participant ID such as `0225:123456789` is looked up live. The panel checks Production and Test separately (each card says `Registered` or `Not registered`) and shows the invoice document types the participant publishes and their endpoints, plus the Business Card when there is one.
-- Any other text, such as a company name or a VAT number, searches the Peppol Directory: directory.peppol.eu for Production and test-directory.peppol.eu for Test. `All countries` and `Receives invoices` under the field narrow the search, and changing one runs the search on the screen again with the same text; new text in the field waits for Enter or Search. Each result shows the country, the published name, the participant ID, whether it lists a Peppol BIS Billing invoice and how many document types it lists; the copy button beside it copies the participant ID, and a check mark and a `Copied` note at the foot of the panel confirm it. `Show 20 more` loads the next results; the Directory serves the first 1,000 of a search.
+- Any other text, such as a company name or a VAT number, searches the Peppol Directory at directory.peppol.eu for Production and test-directory.peppol.eu for Test. `All countries` and `Receives invoices` under the field narrow the search. Changing a filter reruns the last search. New text in the field waits for Enter or Search. Each result shows the country, published name, participant ID and document type count. The `Billing invoice` label can also cover credit notes and formats such as Factur-X. The copy button beside a result copies its participant ID. A check mark and a `Copied` note at the foot of the panel confirm it. `Show 20 more` loads the next results. The Directory serves the first 1,000 of a search.
 - Click a result to look it up live. `‹ Directory results for …` takes you back to the list without searching again.
 - When a participant ID is registered on neither network, `Search the Peppol Directory for …` searches its value: the participant may be registered under another scheme.
 - A Seller or Buyer without a usable participant ID shows `Search Directory` instead of `Peppol lookup` when the invoice gives its name. It puts the name in the field; nothing is sent until you press Search.
@@ -128,13 +128,13 @@ A result says what was published, not that delivery works. A lookup or search th
 
 - Type in the search box to filter the list; every word must match. The lists next to it filter by state (`Active`, `Deprecated`, `Removed`) and, depending on the list, by category, community, country or scheme. The country filter reads the code with its name, for example `DE - Germany`, and the details card names the country the same way, so searching for `germany` also finds the German schemes.
 - Select a row to see all its details. `Copy` (or `Ctrl+C` in the table) copies the code. A document type links to its processes, and a process to the document types that use it.
-- `Ctrl+Tab` and `Ctrl+Shift+Tab` move to the next or previous list, and `Ctrl+F` goes to the list's search box. `Esc` clears a search that has text, then closes the page.
+- `Ctrl+Tab` and `Ctrl+Shift+Tab` move to the next or previous list, and `Ctrl+F` goes to the list's search box.
 - `Deprecated` means: do not use it for new documents; it is still accepted until it is removed.
-- `Esc` clears the search; press it again, or click `Close`, to go back to your invoice.
+- `Esc` clears the search when the search box has focus and contains text. Otherwise, `Esc` closes the page. Click `Close` to return to your invoice at any time.
 
 ## Privacy
 
-Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup or a Peppol Directory search. A lookup sends the participant identifier, to look it up: the one you type, or the electronic address of the seller or buyer when you use the `Peppol lookup` button of a party. The Peppol SML is asked, through DNS, for a name made from a hash of the identifier, and the participant's SMP receives the identifier. A Directory search sends what you typed in the field, with the country and `Receives invoices` filters, to the Peppol Directory (directory.peppol.eu and test-directory.peppol.eu). `Search Directory` on a party only puts its name in the field; nothing is sent until you press Search. Nothing else from the open invoice is sent. The app has no other online feature. In the lookup panel, the shield at the end of the field says the same: point at it or click it.
+Invoices are processed on your computer only. The app uses the network only when you start a Peppol lookup or a Peppol Directory search. A lookup uses the participant identifier you type or the seller's or buyer's electronic address when you use that party's `Peppol lookup` button. The Peppol SML is asked, through DNS, for a name made from a hash of the identifier, and the participant's SMP receives the identifier. A Directory search sends the search text, the country and `Receives invoices` filters, and the requested results page to the Peppol Directory (directory.peppol.eu and test-directory.peppol.eu). `Search Directory` on a party only puts its name in the field. The name is sent when you submit the search. Nothing else from the open invoice is sent. The app has no other online feature. Point at or click the shield at the end of the lookup field for its privacy details.
 
 To check that the certificates of a participant's SMP have not been revoked, a lookup also downloads the certificate revocation lists that those certificates name, for example from `c.pki.goog`. Certificate authorities publish these signed lists over plain HTTP (port 80) because an HTTPS download would itself need a revocation check, so the app cannot use HTTPS for them. The requests hold no invoice data, but the authority's server sees your IP address and the time of the lookup. If your firewall blocks port 80 to that host, the lookup can fail.
 
@@ -156,7 +156,7 @@ Peppol-utils is free to use, for personal and commercial purposes. It is license
 ## Troubleshooting
 
 - **The jar does not start:** run `java -version`; Peppol-utils needs Java 25 or newer.
-- **"The native component of Peppol-utils could not start":** a security policy blocks `Peppol-utils.exe`. Ask your administrator to allow it, reinstall, or use the jar.
+- **"The native component of Peppol-utils could not start":** Peppol-utils could not start its invoice worker. If a security policy blocks `Peppol-utils.exe`, ask your administrator to allow it. You can also reinstall the app or use the universal JAR.
 - **Save fails:** read the message. Common causes are invalid XML, a file open in another program, or a read-only folder.
 
 ## Report a problem
