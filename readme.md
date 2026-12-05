@@ -6,14 +6,21 @@ It opens a **Factur-X PDF** (a PDF that carries the invoice XML) or a standalone
 
 ## Install
 
-The Microsoft Store version, the Windows installer and the universal JAR are the same app.
+Peppol-utils runs on Windows, macOS and Linux. Every download is the same app.
 
-1. **Microsoft Store (recommended for Windows x64).** Install [Peppol-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). Microsoft Store handles updates. No Java is needed.
+### Windows
 
-   <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+- **Microsoft Store (recommended).** Install [Peppol-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). Microsoft Store handles updates. No Java is needed.
 
-2. **Windows x64 installer.** Download `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) and run it. Start Peppol-utils from the Start menu. No Java is needed.
-3. **Universal JAR.** Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). With Java 25 or newer, run `java -jar peppol-utils-<version>.jar`. It runs on Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon.
+  <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+
+- **Installer.** Download `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) and run it. Start Peppol-utils from the Start menu. No Java is needed.
+
+Both are for Windows x64.
+
+### macOS and Linux
+
+Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). Install Java 25 or newer, then run `java -jar peppol-utils-<version>.jar`. It runs on macOS (Intel and Apple Silicon) and Linux (x64 and ARM64). The same file also runs on Windows x64 if you prefer it to the Store app or the installer.
 
 ## Open an invoice
 
