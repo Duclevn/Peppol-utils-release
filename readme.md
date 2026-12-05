@@ -6,10 +6,14 @@ It opens a **Factur-X PDF** (a PDF that carries the invoice XML) or a standalone
 
 ## Install
 
-Download the files from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest).
+The Microsoft Store version, the Windows installer and the universal JAR are the same app.
 
-- **Windows:** run `Peppol-utils-<version>-windows-x64-setup.exe`, then start Peppol-utils from the Start menu. No Java is needed.
-- **Any system:** use `peppol-utils-<version>.jar` with Java 25 or newer: `java -jar peppol-utils-<version>.jar`. It runs on Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon.
+1. **Microsoft Store (recommended for Windows x64).** Install Peppol-utils from the Store. The Store handles updates. No Java is needed.
+
+   <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+
+2. **Windows x64 installer.** Download `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) and run it. Start Peppol-utils from the Start menu. No Java is needed.
+3. **Universal JAR.** Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). With Java 25 or newer, run `java -jar peppol-utils-<version>.jar`. It runs on Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon.
 
 ## Open an invoice
 
@@ -49,7 +53,7 @@ The `XML` tab of the Document card holds the invoice XML. Edit it directly, save
 Click `Validate`, or press `F5`. It validates the document whose tab is selected in the top row: your invoice, or a result of `Convert`. Each document keeps its own result, and selecting its tab shows it again. Its arrow picks the rule set:
 
 - `Auto`: the rules that the invoice declares for its syntax and profile, for example EN 16931, Factur-X, XRechnung or Peppol BIS. France PPF Flux 1 and Flux 10 documents are checked here too.
-- `France CTC`: the `Auto` rules plus the latest France CTC rule set.
+- `France CTC`: the `Auto` rules plus the latest matching France CTC rule set. Flux 1 and Flux 10 use the same rules under either selection.
 
 For a Factur-X PDF, validation also checks the PDF container and PDF/A-3.
 
@@ -76,7 +80,7 @@ The `Convert` menu works on the XML of the selected tab, including unsaved edits
 
 - `UBL to CII` and `CII to UBL` change the syntax.
 
-An item that cannot run for the selected XML is greyed out and says why. In a result tab, use `Pretty print`, `Save as...` or `Close tab`, and `Validate` checks the result itself; select a finding to highlight its XML location, or place the caret where a missing element belongs. Read the message in the drawer. Finding cards and ghost lines are available only on the original invoice tab. Saving a result keeps its existing validation report and stale status. `Ctrl+S` (`File > Save changes`) asks where to save a result the first time and then saves to that file; `Save as...` always asks. Neither ever writes over your invoice or another file open in the app.
+An item that cannot run for the selected XML is greyed out and says why. In a result tab, use `Pretty print` or `Save as...`, or close it with the `×` beside its name. `Validate` checks the result itself; select a finding to highlight its XML location, or place the caret where a missing element belongs. Read the message in the drawer. Finding cards and ghost lines are available only on the original invoice tab. Saving a result keeps its existing validation report and stale status. `Ctrl+S` (`File > Save changes`) asks where to save a result the first time and then saves to that file; `Save as...` always asks. Neither ever writes over your invoice or another file open in the app.
 
 ## Save
 
