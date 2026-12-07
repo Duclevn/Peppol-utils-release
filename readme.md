@@ -1,4 +1,4 @@
-# Peppol-utils 2.1.1 User Guide
+# Peppol-utils 2.2.0 User Guide
 
 Peppol-utils opens an electronic invoice on your computer. You can read it, edit its XML, validate it, convert it between UBL and CII, save it, look up the buyer's or seller's Peppol registration, and search the Peppol Directory.
 
@@ -20,7 +20,7 @@ Both are for Windows x64.
 
 ### macOS and Linux
 
-Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). Install Java 25 or newer, then run `java -jar peppol-utils-<version>.jar`. It runs on macOS (Intel and Apple Silicon) and Linux (x64 and ARM64). The same file also runs on Windows x64 if you prefer it to the Store app or the installer.
+Download `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest). Install Java 25 or newer, then run `java -jar peppol-utils-<version>.jar`. It runs on macOS (Apple Silicon, with an ARM64 build of Java) and Linux (x64 and ARM64). The same file also runs on Windows x64 if you prefer it to the Store app or the installer.
 
 ## Open an invoice
 
@@ -30,20 +30,32 @@ Opening an invoice never validates it and never uses the network.
 
 ## The window
 
-On Windows systems that support the combined title bar, the app icon, File, Tools and About menus, Peppol search field and window buttons share one bar. Drag an empty part of the bar to move the window, or double-click it to maximize or restore the window.
+On Windows systems that support the combined title bar, the app icon, File, Tools and About menus, Peppol search field, theme button and window buttons share one bar. Drag an empty part of the bar to move the window, or double-click it to maximize or restore the window.
 
 ![The window with the Overview and the invoice rendered from its XML.](docs/images/invoice-tab.png)
 
-The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each result you create with `Convert` gets a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Below the row are the Overview and Document panels. With the Peppol lookup open, it sits beside the Document panel in a wide window and takes its place in a narrow window.
+The row at the top shows your file, its format, `Saved` or `Unsaved`, and the `Convert` and `Validate` buttons. Each result you create with `Convert` gets a tab in that row after your file, with a dot while it is unsaved and a `×` to close it. Below the row are the Overview and Document panels. With the Peppol lookup open, it sits beside the Document panel in a wide window and takes its place in a narrow window; the search field in the title bar stays and shows the same text as the panel's field.
 
 - `Overview`: invoice number, type, date, amounts, seller, buyer, and the detected format, profile and validation rules (VESID).
 - `Document`: has tabs `Original PDF` (a Factur-X file only), `XML` and `Visualize from XML`. A standalone XML opens on `Visualize from XML`. The PDF and the rendering show all pages in one column: scroll through them, and the arrows jump to the previous or next page. The zoom (`−`, percentage, `+`) is at the right of the tab row; above 100% the page grows past the card and scrolls sideways. On the `XML` tab the same row holds `Save` (enabled when there are unsaved changes, like `Ctrl+S`), `Pretty print`, `Copy` (the whole XML), Find and the text size of the XML. When the card is narrow, the page controls fold into `⋯` (`More page controls` for the PDF; for the rendering it also holds `Render again` and `Save PDF as…`). The `XML` tab's controls fold the same way into `More XML tools`: Find and Replace first, then the text size.
 
-## Light, Dark and Xmas themes
+## Command palette
 
-The button in the bottom-right corner shows the current theme. **Light** has a sun, **Dark** has a moon and **Xmas** has a tree. Click to cycle through them in that order, or choose one directly under **Tools > Appearance**. Light is the default. The window remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on: the button then reads **High Contrast** and rests, and your chosen theme returns when you turn High Contrast off.
+Press `Ctrl+Shift+P`, or choose `Tools` > `Command palette…`, to reach every command from the keyboard. Type a few letters, choose with the up and down arrows and press Enter. `Esc` closes the palette.
+
+- Letters find a command: `val` lists the two ways to validate, `ubl` the conversions, `theme` the themes. The commands you used last come first. A command that cannot run now is dimmed and says why, for example `Open an invoice first`.
+- `#` searches the Peppol code lists that come with the app: `#0225` or `#siret`. Enter opens the code on the `Peppol code lists` page.
+- `@` starts a Peppol lookup: `@0225:123456789` looks up a participant ID, and `@company name` searches the Peppol Directory. Nothing is sent while you type, only when you press Enter. The result opens in the Peppol lookup panel.
+
+![The command palette over an open invoice, listing commands with their shortcuts.](docs/images/command-palette.png)
+
+## Light, Dark, Dimmed and Xmas themes
+
+The button at the right end of the title bar, beside the window buttons, shows the current theme: a sun for **Light**, a moon for **Dark**, a half-filled circle for **Dimmed** and a tree for **Xmas**. Click it and choose a theme. **Tools > Appearance** has the same list. You can also type `theme` in the command palette. **Dimmed** uses Monokai Dimmed greys across the window, including the title bar, with blue XML tags and gold attributes. Light is the default; its Document panel (the XML, the PDF and the rendering) has a dark ground. The window remembers your choice the next time you open Peppol-utils. PDF pages and **Visualize from XML** keep their white paper. Windows High Contrast takes precedence while it is on: the button is then unavailable, and your chosen theme returns when you turn High Contrast off.
 
 ![The Dark theme, with a UBL invoice converted to CII.](docs/images/dark-theme.png)
+
+![The Dimmed theme, with a UBL invoice validated.](docs/images/dimmed-theme.png)
 
 **Tools > Appearance > Xmas** is a festive version of the Light theme: a cranberry top bar with frosted pines, gold bells and Santa's sleigh, pine-green accents on a warm snow-white ground, gold `Validate` and `Open invoice` buttons, a string of lights over the status bar and, while no invoice is open, a winter scene with a snowman. Error, warning and success colours are the same as in Light. Snow falls in the top bar and on the start screen; turn it off with **Tools > Appearance > Falling snow**. The snow moves only when Windows' *Animation effects* are on (**Settings > Accessibility > Visual effects**) and stays still otherwise, and it pauses while the window is minimized or another window is in front.
 
@@ -55,6 +67,8 @@ The button in the bottom-right corner shows the current theme. **Light** has a s
 
 The `XML` tab of the Document card holds the invoice XML. Edit it directly, save your changes with `Save` (or `Ctrl+S`), indent it with `Pretty print`, search with `Ctrl+F` (the search bar floats over the top right corner of the editor and does not move the text), or copy it all with `Copy`. `Ctrl+H`, or the arrow to the left of the search field, adds a `Replace` field: `Replace` changes the selected match and moves to the next one (the first press only selects the next match), and `Replace all` changes every match at once, so one `Ctrl+Z` undoes it. Searching ignores upper and lower case, and the replacement is put in exactly as typed. The Replace controls are off while the XML cannot be edited. Edits stay unsaved until you save (see below), and `Visualize from XML` shows how your edits render: after an edit it draws the invoice again from the XML as it is now, so `Save PDF as…` never saves an older version. `Ctrl+Z` undoes your edits, never back to another invoice you had open.
 
+To hide the inside of an element, a long start tag or a comment, click the arrow between its line number and its text. The line then ends in `⋯`; click that or the arrow to open it again. `Ctrl+Shift+[` collapses the element at the caret and `Ctrl+Shift+]` opens the one on its line. `Collapse all elements` and `Expand all elements` are in the command palette. Collapsing only changes what you see: `Save`, `Copy` and `Validate` use the whole XML, and the line numbers stay. Find and the findings open a collapsed element when they lead into it, and a collapsed line shows the mark of the findings inside it. An element of more than 3,000 lines has no arrow.
+
 ## Validate
 
 Click `Validate`, or press `F5`. It validates the document whose tab is selected in the top row: your invoice, or a result of `Convert`. Each document keeps its own result, and selecting its tab shows it again. Its arrow picks the rule set:
@@ -64,7 +78,7 @@ Click `Validate`, or press `F5`. It validates the document whose tab is selected
 
 For a Factur-X PDF, validation also checks the PDF container and PDF/A-3.
 
-The result appears in the validation line at the bottom: `Passed`, `Passed with warnings · 5 warnings` or `Failed · 2 errors`, with the rule set and the time. The drawer opens by itself, just tall enough for its findings, up to five lines; click the line to close or open it again. Drag its top edge (it turns blue under the mouse), or the empty middle of its header, to make it taller or shorter, and it keeps that height.
+The result appears in the validation line at the bottom: `Passed`, `Passed with warnings · 5 warnings` or `Failed · 2 errors`, with the rule set and the time while the drawer is closed. The drawer opens by itself, just tall enough for its findings, up to five lines; click the line to close or open it again. Drag its top edge (it turns blue under the mouse), or the empty middle of its header, to make it taller or shorter, and it keeps that height.
 
 `Auto` runs the latest rules for the invoice's syntax and profile. After a run, the drawer's blue `Select version` list names the rules that ran, for example `EN 16931 CII 1.3.17 (latest)`. If your receiver's Peppol access point has not installed the newest rules yet, choose its version in that list: the invoice is validated again with it and the list turns yellow. Later runs of that invoice keep that version until you choose the latest again. Only versions included in the app are listed (every Peppol BIS and XRechnung version; older Factur-X and France CTC versions are left out). Changing the rule set or opening another invoice goes back to the newest.
 
@@ -125,7 +139,7 @@ Directory results are what participants last published to the Directory, which c
 
 ![The Peppol lookup panel showing Peppol Directory results for "Peppol", with the note that they come from the Directory.](docs/images/peppol-directory-search.png)
 
-![The Peppol lookup panel showing a participant registered in Test, with its document types.](docs/images/peppol-lookup.png)
+![The Peppol lookup panel showing a participant registered in Production and Test, with its document types.](docs/images/peppol-lookup.png)
 
 A result says what was published, not that delivery works. A lookup or search that fails (no internet, a firewall) is not the same as an unregistered participant: try again. When the Directory asks you to wait, the panel says when to search again. Every lookup queries the network again; nothing is cached. A firewall that blocks the plain HTTP downloads of certificate revocation lists (see Privacy) can also make a lookup fail.
 
@@ -153,9 +167,11 @@ Peppol-utils is free to use, for personal and commercial purposes. It is license
 
 | Keys | Action |
 | --- | --- |
+| `Ctrl+Shift+P` | Command palette: every command, Peppol codes (`#`) and lookups (`@`) |
 | `Ctrl+O` / `Ctrl+S` | Open / save |
 | `F5` or `Ctrl+Enter` | Validate |
 | `Ctrl+F` / `Ctrl+H` | Search / search and replace in the XML |
+| `Ctrl+Shift+[` / `Ctrl+Shift+]` | Collapse / expand the XML element at the caret |
 | `Ctrl+L` | Peppol search field |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Larger / smaller / normal interface |
 | `Esc` | Cancel the running operation |
