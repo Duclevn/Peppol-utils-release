@@ -1,4 +1,4 @@
-# Peppol-utils 2.3.0
+# Peppol-utils 2.3.1
 
 Open, check, edit and convert electronic invoices on your own computer. Peppol-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
