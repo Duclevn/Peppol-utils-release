@@ -1,10 +1,10 @@
-# Peppol-utils 2.2.3
+# Peppol-utils 2.3.0
 
 Open, check, edit and convert electronic invoices on your own computer. Peppol-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
 - **Validate** against EN 16931, Peppol BIS, XRechnung, Factur-X and France CTC rules, and jump from each finding to its line.
 - **Edit** the XML and save it safely.
-- **Convert** UBL to CII and CII to UBL.
+- **Convert** UBL to CII and CII to UBL, or either to a Factur-X PDF.
 - **Visualize** any invoice as a readable page.
 - **Look up** a Peppol participant, or search the Peppol Directory by name.
 - **Anonymize** an invoice before you share it.
@@ -24,7 +24,19 @@ Start the JAR with `java -jar peppol-utils-<version>.jar`.
 
 ## Open
 
-Press `Ctrl+O` and choose a file. `Overview` shows the main data, the seller and the buyer. The tabs beside it show the `Original PDF` (Factur-X only), the `XML` and `Visualize from XML`, a page drawn from the XML. In that page, scripts other than Latin, Greek and Cyrillic show as `?`; the XML keeps them.
+On the start screen, choose **Open invoice** (`Ctrl+O`) or select a file from **Recent files**. You can also make a test invoice, look up a Peppol participant, browse the bundled code lists, or open **All commands** (`Ctrl+Shift+P`). `Overview` shows the main data, the seller and the buyer. The tabs beside it show the `Original PDF` (Factur-X only), the `XML` and `Visualize from XML`, a page drawn from the XML. In that page, scripts other than Latin, Greek and Cyrillic show as `?`; the XML keeps them.
+
+## Make a test invoice
+
+`File` > `New test invoice (beta)` (`Ctrl+N`) makes a sample invoice or credit note for Belgium, France, Germany, Italy, Poland, Spain or the United Kingdom. The form makes basic invoices only and is still being developed.
+
+![The New test invoice form with its two sample lines, the fictional companies and the totals.](docs/images/new-test-invoice.png)
+
+1. Choose the country, the format and the process (BT-23). The country sets the fictional seller and buyer, the currency and the VAT rates.
+2. Change the two sample lines if you want. `Add discount` and `Add charge` apply to one line or to the whole invoice. The totals follow.
+3. Click `Create and open…` and choose where to save the file. It opens and is validated.
+
+To add more information, or a deliberate error, edit the XML by hand afterwards. The companies are invented: use the file for tests only. Italian FatturaPA, Polish KSeF and Spanish Facturae are not available.
 
 ## Validate
 
@@ -56,6 +68,8 @@ If only the Factur-X structure of a PDF is broken, use `⋯` > `Repair PDF conta
 
 Choose `UBL to CII` or `CII to UBL` in the `Convert` menu. The result opens in a new tab, where you can validate and save it. Your invoice is not changed.
 
+`To Factur-X PDF…` makes a Factur-X PDF from a CII or UBL invoice and saves it as a new file. The PDF carries the invoice as CII XML, and its pages are the ones `Visualize from XML` draws from that XML. A PDF made from a Peppol BIS invoice names EN 16931 as its specification, and one made from a France EXTENDED-CTC-FR invoice names Factur-X EXTENDED. The app tells you when that happens. The conversion from UBL keeps the content of EN 16931. A UBL invoice with sub-lines, references to other lines or prepaid payment details is refused, because they would be lost. Validate the PDF before you use it.
+
 ## Peppol lookup and Directory search
 
 Press `Ctrl+L`, type and press Enter:
@@ -85,6 +99,7 @@ The Directory can be out of date, and not every participant is in it. A failed l
 | --- | --- |
 | `Ctrl+Shift+P` | Command palette |
 | `Ctrl+O` / `Ctrl+S` / `Ctrl+Shift+S` | Open / save / save as |
+| `Ctrl+N` | New test invoice (beta) |
 | `F5` | Validate |
 | `F8` / `Shift+F8` | Next / previous finding |
 | `Ctrl+F` / `Ctrl+H` | Find / replace in the XML |
@@ -105,10 +120,13 @@ Choose Light, Dark, Dimmed or Xmas with the button beside the window buttons, or
 
 ## Privacy
 
-Invoices stay on your computer. The app uses the network only when you start a lookup or a Directory search:
+**Recent files** keeps up to eight invoice paths in this computer’s app preferences, newest first. Opening the app or displaying the list reads only those stored paths. The app checks a listed file when you choose it. If the file is missing, its entry is removed. Use the × beside a file or **Clear** to forget paths. A path longer than the preferences value limit stays in the list for the current session only.
+
+Invoices stay on your computer. The app uses the network only when you start a lookup, a Directory search or a check for updates:
 
 - **A lookup** sends the participant ID to the participant's Peppol service (SMP), and a hash of it through DNS. It also downloads certificate revocation lists over plain HTTP (port 80), as certificate authorities publish them. Those servers see your IP address, but no invoice data.
 - **A Directory search** sends your search text, the filters and the results page to directory.peppol.eu and test-directory.peppol.eu.
+- **`About` > `Check for updates…`** asks github.com for the number of the newest release. It sends nothing about you, your version or your invoices; GitHub sees your IP address. The app never checks by itself and downloads nothing: a button opens the download page, or the Store page, in your browser.
 
 ## Troubleshooting
 
