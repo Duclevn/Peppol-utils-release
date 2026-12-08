@@ -66,9 +66,9 @@ If only the Factur-X structure of a PDF is broken, use `⋯` > `Repair PDF conta
 
 ## Convert
 
-Choose `UBL to CII` or `CII to UBL` in the `Convert` menu. The result opens in a new tab, where you can validate and save it. Your invoice is not changed.
+Choose `UBL to CII` or `CII to UBL` in the `Convert` menu. The result opens in a new tab, where you can validate and save it. Your invoice is not changed. A conversion cannot keep everything: `UBL to CII`, for example, keeps only one reference to an earlier invoice. The app compares both documents and lists the values it finds missing. Factur-X MINIMUM and BASIC WL invoices have no lines, so they cannot become UBL.
 
-`To Factur-X PDF…` makes a Factur-X PDF from a CII or UBL invoice and saves it as a new file. The PDF carries the invoice as CII XML, and its pages are the ones `Visualize from XML` draws from that XML. A PDF made from a Peppol BIS invoice names EN 16931 as its specification, and one made from a France EXTENDED-CTC-FR invoice names Factur-X EXTENDED. The app tells you when that happens. The conversion from UBL keeps the content of EN 16931. A UBL invoice with sub-lines, references to other lines or prepaid payment details is refused, because they would be lost. Validate the PDF before you use it.
+`To Factur-X PDF…` makes a Factur-X PDF from a CII or UBL invoice and saves it as a new file. The PDF carries the invoice as CII XML, and its pages are the ones `Visualize from XML` draws from that XML. A PDF made from a Peppol BIS invoice names EN 16931 as its specification, and one made from a France EXTENDED-CTC-FR invoice names Factur-X EXTENDED. The app tells you when that happens. A UBL invoice is refused when it has sub-lines, lines that refer to other invoice lines or to an earlier invoice, prepaid payment details, or references to several earlier invoices, because the PDF would not hold them. Other values that are missing are listed. Validate the PDF before you use it.
 
 ## Peppol lookup and Directory search
 
@@ -120,7 +120,7 @@ Choose Light, Dark, Dimmed or Xmas with the button beside the window buttons, or
 
 ## Privacy
 
-**Recent files** keeps up to eight invoice paths in this computer’s app preferences, newest first. Opening the app or displaying the list reads only those stored paths. The app checks a listed file when you choose it. If the file is missing, its entry is removed. Use the × beside a file or **Clear** to forget paths. A path longer than the preferences value limit stays in the list for the current session only.
+**Recent files** keeps up to three invoice paths in this computer’s app preferences, newest first. Opening the app or displaying the list reads only those stored paths. The app checks a listed file when you choose it. If the file is missing, its entry is removed. Use the × beside a file or **Clear** to forget paths. A path longer than the preferences value limit stays in the list for the current session only.
 
 Invoices stay on your computer. The app uses the network only when you start a lookup, a Directory search or a check for updates:
 
