@@ -1,4 +1,4 @@
-# Peppol-utils 2.3.2
+# Peppol-utils 2.3.3
 
 Open, check, edit and convert electronic invoices on your own computer. Peppol-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
@@ -34,7 +34,7 @@ Open, check, edit and convert electronic invoices on your own computer. Peppol-u
 | System | Download | Needs |
 | --- | --- | --- |
 | Windows x64 | [Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) (recommended, updates itself) or `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) | Nothing else |
-| macOS (Apple Silicon), Linux (x64, ARM64) | `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) | Java 25 or newer; on a Mac, its ARM64 build |
+| macOS (Apple Silicon), Linux (x64, ARM64) | `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) | Java 25.0.5.1 or newer; on a Mac, its ARM64 build |
 
 Start the JAR with `java -jar peppol-utils-<version>.jar`. `About` > `Check for updates…` tells you when a newer version is out.
 
@@ -56,7 +56,7 @@ On the start screen, choose `Open invoice` (`Ctrl+O`) or one of your last three 
 
 Press `F5` or click `Validate`. The arrow on the button chooses the rules:
 
-- `Auto`: the latest rules for the format and profile that the invoice declares.
+- `Auto`: the rules in force for the format and profile that the invoice declares. A newer release registered before its start date can be chosen under `Select version`.
 - `France CTC`: the same, plus the France CTC rules.
 
 For a Factur-X PDF, the PDF itself is checked too.
@@ -168,7 +168,7 @@ Invoices stay on your computer. The app uses the network only when you start a l
 
 ## Troubleshooting
 
-- **The JAR does not start:** run `java -version`. You need Java 25 or newer.
+- **The JAR does not start:** run `java -version`. You need Java 25.0.5.1 or newer.
 - **"The native component of Peppol-utils could not start":** ask your administrator to allow `Peppol-utils.exe`, reinstall the app, or use the JAR.
 - **Saving fails:** the file may be open in another program, or its folder may be read-only.
 - **Every lookup fails:** a firewall may block DNS, HTTPS or port 80.
