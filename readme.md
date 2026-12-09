@@ -1,4 +1,4 @@
-# Peppol-utils 2.3.1
+# Peppol-utils 2.3.2
 
 Open, check, edit and convert electronic invoices on your own computer. Peppol-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
@@ -46,7 +46,7 @@ Start the JAR with `java -jar peppol-utils-<version>.jar`. `About` > `Check for 
 
 On the start screen, choose `Open invoice` (`Ctrl+O`) or one of your last three files.
 
-`Overview` shows the main data, the seller and the buyer. The tabs beside it show:
+`Overview` shows the main data, the seller and the buyer: name, VAT ID (or tax number), country and Peppol participant ID. Hover over a label for its business term. The tabs beside it show:
 
 - `Original PDF`: the PDF as you received it (Factur-X only).
 - `XML`: the invoice data, which you can edit.
@@ -65,6 +65,7 @@ For a Factur-X PDF, the PDF itself is checked too.
 
 - Select a finding to see its line in the XML and the full message. `F8` goes to the next one.
 - If an element is missing, the editor shows where it belongs. Your XML is not changed.
+- `rules not run` means that the XML does not match its schema (XSD), so some business rules were not checked. Correct the `XSD` errors and validate again: more findings can follow.
 - If your receiver still uses older rules, choose them in `Select version`.
 - After an edit, the result is `Out of date` until you validate again.
 
@@ -101,6 +102,8 @@ Press `Ctrl+L`, type and press Enter:
 - **A name or VAT number** searches the Peppol Directory. Click a result to check it live.
 
 `Peppol lookup` beside the seller or buyer checks that party directly.
+
+In the `XML` tab, select a value and right-click it for `Copy`, `Paste` and a Peppol lookup. If its line has a four-digit `schemeID`, as in `<ram:URIID schemeID="0225">123456789</ram:URIID>`, the app checks `0225:123456789` live. Other text searches the Directory. Nothing is sent before you choose the command.
 
 | Live lookup | Directory search |
 | --- | --- |
