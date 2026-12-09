@@ -1,6 +1,8 @@
-# Peppol-utils 2.3.3
+# Fakt-utils 2.4.0
 
-Open, check, edit and convert electronic invoices on your own computer. Peppol-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
+Open, check, edit and convert electronic invoices on your own computer. Fakt-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
+
+> Fakt-utils was called Peppol-utils until 2.3.3. Only the name changed: your settings and recent files carry over, and the Windows setup upgrades an installed Peppol-utils.
 
 - **Validate** against EN 16931, Peppol BIS, XRechnung, Factur-X and France CTC rules, and jump from each finding to its line.
 - **Edit** the XML and save it safely.
@@ -33,10 +35,10 @@ Open, check, edit and convert electronic invoices on your own computer. Peppol-u
 
 | System | Download | Needs |
 | --- | --- | --- |
-| Windows x64 | [Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) (recommended, updates itself) or `Peppol-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) | Nothing else |
-| macOS (Apple Silicon), Linux (x64, ARM64) | `peppol-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Peppol-utils-release/releases/latest) | Java 25.0.5.1 or newer; on a Mac, its ARM64 build |
+| Windows x64 | [Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) (recommended, updates itself) or `Fakt-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) | Nothing else |
+| macOS (Apple Silicon), Linux (x64, ARM64) | `fakt-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) | Java 25.0.5.1 or newer; on a Mac, its ARM64 build |
 
-Start the JAR with `java -jar peppol-utils-<version>.jar`. `About` > `Check for updates…` tells you when a newer version is out.
+Start the JAR with `java -jar fakt-utils-<version>.jar`. `About` > `Check for updates…` tells you when a newer version is out.
 
 <a href="https://apps.microsoft.com/detail/9n5h0wng3qsj"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
 
@@ -169,12 +171,12 @@ Invoices stay on your computer. The app uses the network only when you start a l
 ## Troubleshooting
 
 - **The JAR does not start:** run `java -version`. You need Java 25.0.5.1 or newer.
-- **"The native component of Peppol-utils could not start":** ask your administrator to allow `Peppol-utils.exe`, reinstall the app, or use the JAR.
+- **"The native component of Fakt-utils could not start":** ask your administrator to allow `Fakt-utils.exe`, reinstall the app, or use the JAR.
 - **Saving fails:** the file may be open in another program, or its folder may be read-only.
 - **Every lookup fails:** a firewall may block DNS, HTTPS or port 80.
 
-**Found a problem?** [Open an issue](https://github.com/Duclevn/Peppol-utils-release/issues) with your version (see `About`) and the steps. Never attach a real invoice; use an anonymized copy.
+**Found a problem?** [Open an issue](https://github.com/Duclevn/Fakt-utils-release/issues) with your version (see `About`) and the steps. Never attach a real invoice; use an anonymized copy.
 
 ## License
 
-Free for personal and commercial use under the End User License Agreement (`EULA.txt`). `THIRD-PARTY-NOTICES.txt` lists the open-source components. Both come with the app. Peppol-utils is independent and not affiliated with OpenPeppol or any standards body. Its results are not legal or tax advice.
+Free for personal and commercial use under the End User License Agreement (`EULA.txt`). `THIRD-PARTY-NOTICES.txt` lists the open-source components. Both come with the app. Fakt-utils is independent and not affiliated with OpenPeppol or any standards body. Its results are not legal or tax advice.
