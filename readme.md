@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.0
+# Fakt-utils 2.4.1
 
 Open, check, edit and convert electronic invoices on your own computer. Fakt-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
@@ -7,7 +7,7 @@ Open, check, edit and convert electronic invoices on your own computer. Fakt-uti
 - **Validate** against EN 16931, Peppol BIS, XRechnung, Factur-X and France CTC rules, and jump from each finding to its line.
 - **Edit** the XML and save it safely.
 - **Convert** UBL to CII and CII to UBL.
-- **Make a Factur-X PDF** from a CII or UBL invoice.
+- **Make a Factur-X / ZUGFeRD PDF** from a CII or UBL invoice, or a ZUGFeRD XRECHNUNG PDF for German public buyers.
 - **Visualize** any invoice as a readable page.
 - **Look up** a Peppol participant, or search the Peppol Directory by name.
 - **Create a test invoice** (beta) for one of seven countries, with fictional companies.
@@ -59,9 +59,9 @@ On the start screen, choose `Open invoice` (`Ctrl+O`) or one of your last three 
 Press `F5` or click `Validate`. The arrow on the button chooses the rules:
 
 - `Auto`: the rules in force for the format and profile that the invoice declares. A newer release registered before its start date can be chosen under `Select version`.
-- `France CTC`: the same, plus the France CTC rules.
+- `France CTC`: the same, plus the France CTC rules. Under `Select version` you can choose the earlier France CTC release 1.3.1; Factur-X PDFs have a single France CTC release. The EN 16931 rules stay those of today, so 1.3.1 here means today's EN 16931 rules plus the French rules of 1.3.1.
 
-For a Factur-X PDF, the PDF itself is checked too.
+For a Factur-X / ZUGFeRD PDF, the PDF itself is checked too. Factur-X (France) and ZUGFeRD (Germany) are the same format under two names. The PDF rules are those in force on the day you validate: Factur-X 1.10 / ZUGFeRD 2.6 from 4 January 2027. When both the seller and the buyer are in Germany, the German exceptions apply and some PDF findings become warnings.
 
 ![The findings of a validation, listed under the invoice.](docs/images/validation-drawer.png)
 
@@ -88,13 +88,15 @@ The `Convert` menu never changes your invoice:
 | Command | Result |
 | --- | --- |
 | `UBL to CII`, `CII to UBL` | The converted XML in a new tab, where you can validate and save it |
-| `To Factur-X PDF…` | A new PDF file made from a CII or UBL invoice. It carries the invoice as CII XML, and its pages are those of `Visualize from XML` |
+| `To Factur-X / ZUGFeRD PDF` | A new PDF file made from a CII or UBL invoice. It carries the invoice as CII XML, and its pages are those of `Visualize from XML` |
+| `To ZUGFeRD XRECHNUNG PDF` | The same, with the ZUGFeRD profile XRECHNUNG that German public buyers take. The invoice must already meet XRechnung 3.0 |
 
 **A conversion cannot keep everything.** `UBL to CII`, for example, keeps only one reference to an earlier invoice. The app compares both documents and lists the values it finds missing. Validate the result before you use it.
 
 - Factur-X MINIMUM and BASIC WL invoices have no lines, so they cannot become UBL.
 - A UBL invoice cannot become a Factur-X PDF if it has sub-lines, lines that refer to other invoice lines or to an earlier invoice, prepaid payment details, or references to several earlier invoices.
-- The PDF may name another specification than your invoice: EN 16931 for Peppol BIS, Factur-X EXTENDED for France EXTENDED-CTC-FR. The app tells you.
+- The PDF may name another specification than your invoice: EN 16931 for Peppol BIS, Factur-X EXTENDED for France EXTENDED-CTC-FR, XRechnung 3.0 for a ZUGFeRD XRECHNUNG PDF. The app tells you.
+- `To ZUGFeRD XRECHNUNG PDF` takes a Peppol BIS, EN 16931, XRechnung or Factur-X BASIC / EN 16931 invoice, never an extension, MINIMUM or BASIC WL. An invoice that names an older XRechnung release becomes XRechnung 3.0 and must meet its rules. It fills nothing in: if the invoice lacks what XRechnung needs, such as the buyer reference (Leitweg-ID) or the seller's contact, the app lists the rules it fails. Add the values in the `XML` tab and convert again. France does not take the XRECHNUNG profile.
 
 ## Peppol lookup and Directory search
 
@@ -117,7 +119,7 @@ The Directory can be out of date, and not every participant is in it. A failed l
 
 ## Make a test invoice
 
-`File` > `New test invoice (beta)` (`Ctrl+N`) makes a sample invoice or credit note for Belgium, France, Germany, Italy, Poland, Spain or the United Kingdom. The form makes basic invoices only and is still being developed.
+`File` > `New test invoice (beta)` (`Ctrl+N`) makes a sample invoice or credit note for Belgium, France, Germany, Italy, Poland, Spain or the United Kingdom. For Germany it can also be a ZUGFeRD XRECHNUNG PDF. The form makes basic invoices only and is still being developed.
 
 ![The New test invoice form with its two sample lines, the fictional companies and the totals.](docs/images/new-test-invoice.png)
 
