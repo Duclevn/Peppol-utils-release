@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.1
+# Fakt-utils 2.4.2
 
 Open, check, edit and convert electronic invoices on your own computer. Fakt-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
 
@@ -59,7 +59,7 @@ On the start screen, choose `Open invoice` (`Ctrl+O`) or one of your last three 
 Press `F5` or click `Validate`. The arrow on the button chooses the rules:
 
 - `Auto`: the rules in force for the format and profile that the invoice declares. A newer release registered before its start date can be chosen under `Select version`.
-- `France CTC`: the same, plus the France CTC rules. Under `Select version` you can choose the earlier France CTC release 1.3.1; Factur-X PDFs have a single France CTC release. The EN 16931 rules stay those of today, so 1.3.1 here means today's EN 16931 rules plus the French rules of 1.3.1.
+- `France CTC`: the same, plus the France CTC rules. Under `Select version` you can choose the earlier France CTC release 1.3.1. For a Factur-X PDF, 1.3.1 uses the French rules of 1.3.1 for CII invoices, because France CTC has had rules made for Factur-X only since 1.4-04; the Factur-X rules stay those of today. The EN 16931 rules stay those of today, so 1.3.1 here means today's EN 16931 rules plus the French rules of 1.3.1.
 
 For a Factur-X / ZUGFeRD PDF, the PDF itself is checked too. Factur-X (France) and ZUGFeRD (Germany) are the same format under two names. The PDF rules are those in force on the day you validate: Factur-X 1.10 / ZUGFeRD 2.6 from 4 January 2027. When both the seller and the buyer are in Germany, the German exceptions apply and some PDF findings become warnings.
 
@@ -154,7 +154,7 @@ To add more information, or a deliberate error, edit the XML by hand afterwards.
 
 ## Themes
 
-Choose Light, Dark, Dimmed or Xmas with the button beside the window buttons, or in `Tools` > `Appearance`.
+Choose Light, Dark, Dimmed or Xmas with the button beside the window buttons, or in `Tools` > `Appearance`. Xmas lets snow fall unless you turn off `Falling snow` there. With Windows' `Animation effects` off (Settings > Accessibility > Visual effects), the app shows no falling snow and no motion.
 
 | Dark | Dimmed | Xmas |
 | --- | --- | --- |
@@ -172,6 +172,7 @@ Invoices stay on your computer. The app uses the network only when you start a l
 
 ## Troubleshooting
 
+- **Version 2.4.0 or 2.4.1 stops responding after `Open the Store page` or a link on the About page:** that is a bug of those versions, fixed in 2.4.2. Close the app and update it in the Microsoft Store app (`Library` > `Updates`), or download the new version yourself.
 - **The JAR does not start:** run `java -version`. You need Java 25.0.5.1 or newer.
 - **"The native component of Fakt-utils could not start":** ask your administrator to allow `Fakt-utils.exe`, reinstall the app, or use the JAR.
 - **Saving fails:** the file may be open in another program, or its folder may be read-only.
