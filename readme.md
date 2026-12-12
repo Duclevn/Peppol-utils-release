@@ -4,7 +4,9 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 [Install](#install) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
 
-![Fakt-utils showing a sample invoice, with the parties and totals in Overview and a readable page in Visualize from XML.](docs/images/invoice-tab.png)
+![Overview on the left, a validated invoice in the center and Peppol Directory results on the right, with the command palette open.](docs/images/invoice-tab.png)
+
+*Press `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac) to open the command palette.*
 
 ## Install
 
