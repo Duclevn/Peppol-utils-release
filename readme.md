@@ -1,6 +1,6 @@
 # Fakt-utils 2.4.3
 
-Open, validate, edit and convert e-invoices offline. **Create test invoices**, **look up Peppol participants** by ID and **search the Peppol Directory** by name.
+Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
 [Install](#install) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
 
@@ -36,7 +36,11 @@ Choose **File → New test invoice (beta)**. Pick a country and format. Try addi
 
 ## Peppol lookup
 
-Open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac). Type your query and press `Enter`.
+In **XML**, select a participant ID, right-click it and choose **Peppol lookup**. Here, the app adds `9930:` from the line’s `schemeID`.
+
+![The XML right-click menu offers Peppol lookup 9930:DE999999995 for the selected value DE999999995.](docs/images/xml-peppol-lookup.png)
+
+You can also open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`.
 
 | Look up a participant | Search the Directory |
 | --- | --- |
