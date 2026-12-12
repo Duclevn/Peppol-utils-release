@@ -4,7 +4,7 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 [Install](#install) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
 
-![The command palette is open over a validated invoice. Overview highlights the buyer and Peppol lookup shows a sample Test result.](docs/images/invoice-tab.png)
+![The command palette lists invoice actions above the preview. Overview highlights the buyer, and Peppol lookup lists the buyer’s supported document types in Test.](docs/images/invoice-tab.png)
 
 *Press `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac) to open the command palette.*
 
@@ -40,7 +40,7 @@ Choose **File → New test invoice (beta)**. Pick a country and format. Try addi
 
 Choose **Peppol lookup** beside **Buyer** or **Seller** in **Overview**. In **XML**, you can also right-click a selected ID and choose **Peppol lookup**.
 
-![The XML context menu adds the scheme ID to the selected value for Peppol lookup.](docs/images/xml-peppol-lookup.png)
+![The XML context menu adds the 9930 scheme prefix to the selected value for Peppol lookup.](docs/images/xml-peppol-lookup.png)
 
 To search without an invoice, open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`.
 
