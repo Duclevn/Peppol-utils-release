@@ -1,200 +1,175 @@
 # Fakt-utils 2.4.3
 
-Open, check, edit and convert electronic invoices on your own computer. Fakt-utils reads **Factur-X PDFs** and **CII or UBL invoices** saved as `.xml`.
+Open, validate, edit and convert e-invoices offline. Fakt-utils reads **Factur-X / ZUGFeRD PDFs** and **CII or UBL invoices** saved as `.xml`.
 
-> Fakt-utils was called Peppol-utils until 2.3.3. Only the name changed: your settings and recent files carry over, and the Windows setup upgrades an installed Peppol-utils.
-
-- **Validate** against EN 16931, Peppol BIS, XRechnung, Factur-X and France CTC rules, and jump from each finding to its line.
-- **Edit** the XML and save it safely.
-- **Convert** UBL to CII and CII to UBL.
-- **Make a Factur-X / ZUGFeRD PDF** from a CII or UBL invoice, or a ZUGFeRD XRECHNUNG PDF for German public buyers.
-- **Visualize** any invoice as a readable page.
-- **Look up** a Peppol participant, or search the Peppol Directory by name.
-- **Create a test invoice** (beta) for one of eight countries, with fictional companies.
-- **Anonymize** an invoice before you share it.
-
-![An open invoice: the Overview on the left, the rendered invoice on the right.](docs/images/invoice-tab.png)
-
-## Contents
-
-- [Install](#install)
-- [Open](#open)
-- [Validate](#validate)
-- [Edit and save](#edit-and-save)
-- [Convert](#convert)
-- [Peppol lookup and Directory search](#peppol-lookup-and-directory-search)
-- [Make a test invoice](#make-a-test-invoice)
-- [Anonymize](#anonymize)
-- [Shortcuts](#shortcuts)
-- [Themes](#themes)
-- [Privacy](#privacy)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
+[Install](#install) · [Check an invoice](#check-an-invoice) · [Edit and save](#edit-and-save) · [Convert](#convert) · [Peppol](#peppol-lookup) · [Test invoice](#make-a-test-invoice) · [Anonymize](#anonymize) · [Shortcuts](#shortcuts) · [Privacy](#privacy) · [Help](#troubleshooting)
 
 ## Install
 
-| System | Download | Needs |
-| --- | --- | --- |
-| Windows x64 | [Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) (recommended, updates itself) or `Fakt-utils-<version>-windows-x64-setup.exe` from the [latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) | Nothing else |
-| macOS (Apple Silicon), Linux (x64, ARM64) | `fakt-utils-<version>.jar` from the [latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) | Java 25.0.5.1 or newer; on a Mac, its ARM64 build |
+| Your computer | Get Fakt-utils |
+| --- | --- |
+| Windows x64 | [Install from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) for automatic updates. No separate Java installation is needed. |
+| macOS (Apple Silicon), Linux (x64 or ARM64), Windows x64 | [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.3/fakt-utils-2.4.3.jar). Install Java 25.0.5.1 or newer for your system. On a Mac, choose ARM64. |
 
-Start the JAR with `java -jar fakt-utils-<version>.jar`. `About` > `Check for updates` tells you when a newer version is out.
+Run this command in the folder where you downloaded the JAR.
 
-<a href="https://apps.microsoft.com/detail/9n5h0wng3qsj"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+```sh
+java -jar fakt-utils-2.4.3.jar
+```
 
-## Open
+Use **About → Check for updates** to check for a [newer release](https://github.com/Duclevn/Fakt-utils-release/releases/latest). If you used Peppol-utils, your settings and recent files carry over.
 
-![The start screen with the main commands and the recent files.](docs/images/start-screen.png)
+## Check an invoice
 
-On the start screen, choose `Open invoice` (`Ctrl+O`) or one of your last three files.
+1. Choose **Open invoice** (`Ctrl+O`) or pick a file from **Recent files**. You can also [create a sample](#make-a-test-invoice).
+2. Check the parties and amounts in **Overview**. Choose **Visualize from XML** to read the invoice as a page. For a hybrid PDF, compare it with **Original PDF**.
+3. Click **Validate** (`F5`). **Auto** uses the rules in force for the invoice’s format and profile. For a hybrid PDF, Fakt-utils also checks the PDF itself.
+4. Select a warning or error to read the full message. When a line is available, the **XML** tab takes you there. Use `F8` and `Shift+F8` to move between findings.
 
-`Overview` shows the main data, the seller and the buyer: name, VAT ID (or tax number), country and Peppol participant ID. Hover over a label for its business term. The tabs beside it show:
+![An XRechnung invoice with one warning below the XML. Overview stays on the left and the optional Peppol lookup is open on the right.](docs/images/validation-drawer.png)
 
-- `Original PDF`: the PDF as you received it (Factur-X only).
-- `XML`: the invoice data, which you can edit.
-- `Visualize from XML`: a page drawn from the XML. Scripts other than Latin, Greek and Cyrillic show as `?` there; the XML keeps them.
+*This invoice passed with one warning. Select **BR-DE-TMP-32** to review the delivery date on line 93.*
 
-## Validate
+### Read the results
 
-Press `F5` or click `Validate`. The arrow on the button chooses the rules:
+| You see | What to do |
+| --- | --- |
+| **Passed** or **Passed with 1 warning** | The checks found no errors. Review any warnings before sharing the invoice. |
+| **Errors** | Select a finding, correct the XML and press `F5` to check your changes. |
+| **Missing** | The editor marks where the element belongs. Add it in **XML** and validate again. |
+| **Rules not run** | Fix the **XSD** errors in the XML structure first. Press `F5` again to run the remaining checks. |
+| **Out of date** | The XML or validation profile changed. Choose **Validate again** for a current report. Copied findings and **Copy previous report** include the reason. |
 
-- `Auto`: the rules in force for the format and profile that the invoice declares. A newer release registered before its start date can be chosen under `Rule set`.
-- `France CTC`: the same, plus the France CTC rules. Under `Rule set` you can choose the earlier France CTC release 1.3.1. For a Factur-X PDF, 1.3.1 uses the French rules of 1.3.1 for CII invoices, because France CTC has had rules made for Factur-X only since 1.4-04; the Factur-X rules stay those of today. The EN 16931 rules stay those of today, so 1.3.1 here means today's EN 16931 rules plus the French rules of 1.3.1.
+Drag the top edge of the results to resize them. You can also maximize the list while keeping **Overview** visible.
 
-For a Factur-X / ZUGFeRD PDF, the PDF itself is checked too. Factur-X (France) and ZUGFeRD (Germany) are the same format under two names. The PDF rules are those in force on the day you validate: Factur-X 1.10 / ZUGFeRD 2.6 from 4 January 2027. When both the seller and the buyer are in Germany, the German exceptions apply and some PDF findings become warnings.
+Use **All sets** to filter findings or **Copy report** to copy the results. In a narrow window, look for these commands under **⋯** (More validation actions).
 
-Dragging the lookup divider stops while the Document toolbar and findings still have room. Narrowing the window further moves lookup into the Document slot. Validation opens inside the Document card. Drag the top edge of the results to change their height. Overview keeps its full height, even when you maximize the findings. In a narrow window, finishing validation or choosing `Review findings` brings Document back and focuses the findings. Reopen Peppol lookup to return to the same search and results.
+<details>
+<summary><strong>Choose a different rule set or run France CTC checks</strong></summary>
 
-The result line shows errors in red and warnings in amber. A green check confirms a clean run. When several versions are available, the `Rule set` arrow stays beside the report actions. The full name extends to the left and wraps on smaller screens. Choosing a version runs validation again. When the latest version differs from the default, the menu marks both. The label shows whether the chosen rules are older or newer than the default. Use `All sets` to limit the displayed findings to one validation set in that report. When space is tight, `Copy report` and then `All sets` move into `More validation actions`. In a narrow column, select a finding to see its element and full message. The `Rule set` command in the palette opens the same list.
+- **Auto** recognizes profiles such as EN 16931, Peppol BIS and XRechnung. For additional French checks, use the arrow beside **Validate** and choose **France CTC**. Both options recognize Flux 1 and Flux 10 automatically.
+- If several versions are available, open **Rule set** in the results. Select the version your receiver uses. Validation runs again automatically. **Older** and **newer** compare it with the default.
+- With **France CTC 1.3.1**, only the French rules change. The base EN 16931 or Factur-X checks stay current. For a Factur-X PDF, version 1.3.1 uses the French CII rules.
+- PDF checks follow the validation date and the parties’ countries. When both parties are in Germany, some PDF issues count as warnings.
 
-![A delivery-date warning in an XRechnung invoice. The drawer shows the warning count and Rule set beside each other alongside an illustrative Peppol lookup.](docs/images/validation-drawer.png)
-
-- Select a finding to see its line in the XML and the full message. `F8` goes to the next one.
-- If an element is missing, the editor shows where it belongs. Your XML is not changed.
-- `rules not run` means that the XML does not match its schema (XSD), so some business rules were not checked. Correct the `XSD` errors and validate again: more findings can follow.
-- If your receiver still uses older rules, choose them in `Rule set`.
-- After an edit or a change of validation profile, select `Validate again` to refresh the result. Until then, `Copy previous report` and copies of individual findings include an `Out of date` warning and the reason.
-
-![The editor shows where the missing seller name belongs.](docs/images/missing-element-ghost-line.png)
+</details>
 
 ## Edit and save
 
-Edit in the `XML` tab. `Ctrl+F` finds, `Ctrl+H` replaces, `Pretty print` indents, and the arrows beside the line numbers collapse elements. The search bar moves out of the way of a match near the top. In a short window, finding text can collapse the validation panel. A dot on each document tab marks changes you have yet to save.
+Choose **XML** to edit. Use `Ctrl+F` to find text, `Ctrl+H` to replace it and **Pretty print** to indent the XML. A dot on a document tab marks unsaved changes.
 
-`Ctrl+S` replaces the original after asking you; `File` > `Save as` writes a copy. **No backup is made.** The app validates before it saves. If there are errors, you can review them, cancel or `Save anyway`. If a file cannot be saved safely, the original stays as it was.
+> [!IMPORTANT]
+> To keep the original, choose **File → Save as** (`Ctrl+Shift+S`) and pick a new name. **Save changes** (`Ctrl+S`) asks before replacing the original. **There is no backup.**
 
-If only the Factur-X structure of a PDF is broken, use `⋯` > `Repair PDF container` in the validation panel. It writes a separate file.
+Fakt-utils validates before saving. Choose **Review findings** to inspect errors. **Save anyway**, when available, can leave invalid XML in the file. If only the PDF container needs repair, choose **⋯ → Repair PDF container** in the results to create a separate file.
 
 ## Convert
 
-The `Convert` menu never changes your invoice:
+Select the document tab you want to convert and open **Convert**. Conversion uses your current edits and leaves the source file untouched.
 
-| Command | Result |
+| Choose | What you get |
 | --- | --- |
-| `UBL to CII`, `CII to UBL` | The converted XML in a new tab, where you can validate and save it |
-| `To Factur-X / ZUGFeRD PDF` | A new PDF file made from a CII or UBL invoice. It carries the invoice as CII XML, and its pages are those of `Visualize from XML` |
-| `To ZUGFeRD XRECHNUNG PDF` | The same, with the ZUGFeRD profile XRECHNUNG that German public buyers take. The invoice must already meet XRechnung 3.0 |
+| **UBL to CII** or **CII to UBL** | A new XML tab. Validate it and save it as an `.xml` file. |
+| **To Factur-X / ZUGFeRD PDF** | A new PDF with embedded CII XML and pages drawn from that XML. |
+| **To ZUGFeRD XRECHNUNG PDF** | A PDF for German public buyers. The invoice must meet XRechnung 3.0. |
 
-**A conversion cannot keep everything.** `UBL to CII`, for example, keeps only one reference to an earlier invoice. The app compares both documents and lists the values it finds missing. Validate the result before you use it.
+**Review any missing values or profile changes before using the result.** For example, UBL to CII keeps only one reference to an earlier invoice. Open the output and validate it.
 
-- Factur-X MINIMUM and BASIC WL invoices have no lines, so they cannot become UBL.
-- A UBL invoice cannot become a Factur-X PDF if it has sub-lines, lines that refer to other invoice lines or to an earlier invoice, prepaid payment details, or references to several earlier invoices.
-- The PDF may name another specification than your invoice: EN 16931 for Peppol BIS, Factur-X EXTENDED for France EXTENDED-CTC-FR, XRechnung 3.0 for a ZUGFeRD XRECHNUNG PDF. The app tells you.
-- `To ZUGFeRD XRECHNUNG PDF` takes a Peppol BIS, EN 16931, XRechnung or Factur-X BASIC / EN 16931 invoice, never an extension, MINIMUM or BASIC WL. An invoice that names an older XRechnung release becomes XRechnung 3.0 and must meet its rules. It fills nothing in: if the invoice lacks what XRechnung needs, such as the buyer reference (Leitweg-ID) or the seller's contact, the app lists the rules it fails. Add the values in the `XML` tab and convert again. France does not take the XRECHNUNG profile.
+<details>
+<summary><strong>Why is a conversion unavailable?</strong></summary>
 
-## Peppol lookup and Directory search
+- Factur-X MINIMUM and BASIC WL have no invoice lines to convert to UBL.
+- Both PDF options reject UBL with sub-lines, line references to other lines or invoices, prepaid payment details or references to several earlier invoices.
+- The XRECHNUNG option excludes extensions, MINIMUM and BASIC WL. If a required value is missing, such as the buyer reference or seller contact, add it in **XML** and try again.
 
-Tools > Peppol lookup, the command palette’s Peppol lookup row and Ctrl+L open the panel with the caret in its search field. If it is already open, they focus the same field. Screen readers announce the panel field as `Search Peppol lookup panel` and the title-bar field as `Search Peppol`. Press Enter to submit your search.
+</details>
 
-Production and Test use the same segmented selector in participant and Directory results. Each participant environment shows its registration status next to or below its name. In a narrow panel, `Card` opens the Business Card and `Documents` opens Document types.
+## Peppol lookup
 
-The search mode follows what you type.
+Choose **Tools → Peppol lookup** (`Ctrl+L`). Opening the panel sends nothing. Type a value and press `Enter`.
 
-- **A participant ID**, such as `0225:123456789`, is checked live in Production and Test. You see its registration, document types and endpoints.
-- **A name or VAT number** searches the Peppol Directory. Use `Billing invoice` to show only participants listing the Peppol BIS Billing 3.0 UBL invoice. Click a result to check it live.
-
-`Peppol lookup` beside the seller or buyer checks that party directly.
-
-In the `XML` tab, select a value and right-click it for `Copy`, `Paste` and a Peppol lookup. If its line has a four-digit `schemeID`, as in `<ram:URIID schemeID="0225">123456789</ram:URIID>`, the app checks `0225:123456789` live. Other text searches the Directory. Nothing is sent before you choose the command.
-
-| Live lookup | Directory search |
+| What you enter | What happens |
 | --- | --- |
-| ![A participant registered in Production and Test, with its document types.](docs/images/peppol-lookup.png) | ![Directory results for "Peppol".](docs/images/peppol-directory-search.png) |
+| Participant ID, such as `0225:123456789` | A live lookup checks **Production** and **Test** separately. Select an environment to see registration, supported documents and endpoints. |
+| Company name or VAT number | The Peppol Directory lists matches. Filter by country or **Billing invoice** for Peppol BIS Billing 3.0 UBL invoices. Open a result to check it live. |
 
-The Directory can be out of date, and not every participant is in it. A failed lookup does not mean that the participant is unregistered: try again.
+In **Overview**, **Peppol lookup** next to a seller or buyer runs a live check immediately. **Search Directory** fills in the name and waits for you to press **Search**.
 
-`Tools` > `Peppol code lists` opens the OpenPeppol code lists v9.8, offline. When space is tight the filters move below the search field. Open a filter to see all its choices.
+The Directory can lag behind or omit participants. A failed lookup leaves registration unknown. Try again later.
+
+<details>
+<summary><strong>Small windows, XML selections and offline code lists</strong></summary>
+
+- In a narrow window, lookup temporarily replaces the document. Validation or **Review findings** brings the document back. Press `Ctrl+L` to return to your search. **Card** and **Documents** open the business card and document types.
+- In **XML**, select a value and right-click for a Peppol lookup. A four-digit `schemeID` on the line can supply the ID prefix.
+- **Tools → Peppol code lists** opens the bundled OpenPeppol lists offline.
+
+</details>
 
 ## Make a test invoice
 
-`File` > `New test invoice (beta)` (`Ctrl+N`) makes a sample invoice or credit note for Austria, Belgium, France, Germany, Italy, Poland, Spain or the United Kingdom. For Germany it can also be a ZUGFeRD XRECHNUNG PDF. The form makes basic invoices only and is still being developed.
+1. Choose **File → New test invoice (beta)** (`Ctrl+N`). Select a country, format, process and **Invoice** or **Credit note**.
+2. Edit the sample lines, discounts or charges. Enter dates as `YYYY-MM-DD`. **Go to field** takes you to an invalid entry.
+3. Choose **Create and open** and save the file. Fakt-utils opens and validates it automatically.
 
-Enter dates as `YYYY-MM-DD`. If the issue date is invalid, check the hint below the field. Select `Go to field` below the error summary to return to an invalid entry. In a narrow window the form stacks fields and gives each line its own description row.
+**Use these files for testing only.** The country sets the fictional parties, currency and available VAT rates.
 
-Choose Austria for a Peppol BIS Billing 3.0 invoice or credit note in EUR. The test form offers 20%, 13%, 10% and 0% VAT. Austria also applies a 4.9% rate to selected staple foods from 1 July 2026. The test form omits that rate. [Austrian government VAT notice](https://www.usp.gv.at/aktuelles/newsliste/neuer_ustsatz.html)
+<details>
+<summary><strong>Which countries and formats can I try?</strong></summary>
 
-![The New test invoice form with its two sample lines, the fictional companies and the totals.](docs/images/new-test-invoice.png)
+Choose Austria, Belgium, France, Germany, Italy, Poland, Spain or the United Kingdom. Austria offers Peppol BIS Billing 3.0 UBL in EUR. Germany also offers ZUGFeRD XRECHNUNG PDF. The form excludes FatturaPA, KSeF and Facturae.
 
-1. Choose the country, the format and the process (BT-23). The country sets the fictional seller and buyer, the currency and the VAT rates.
-2. Change the two sample lines if you want. `Add discount` and `Add charge` apply to one line or to the whole invoice. The totals follow.
-3. Click `Create and open` and choose where to save the file. It opens and is validated.
-
-To add more information, or a deliberate error, edit the XML by hand afterwards. The companies are invented: use the file for tests only. Italian FatturaPA, Polish KSeF and Spanish Facturae are not available.
+</details>
 
 ## Anonymize
 
-`Tools` > `Save anonymized copy` replaces names, addresses, identifiers, bank accounts, references and notes. Amounts, dates and item names stay, so **read the copy before you send it**. A Factur-X PDF gets new pages drawn from the anonymized XML.
+Choose **Tools → Save anonymized copy** to replace names, addresses, identifiers, bank details, references and notes. Factur-X copies get new PDF pages drawn from the anonymized XML.
+
+> [!WARNING]
+> **Read the copy before sharing it.** Amounts, dates and item names can still identify a transaction.
 
 ## Shortcuts
 
-`Ctrl+Shift+P` opens the command palette, which finds every command. Type `#` to search the Peppol codes, or `@` to start a lookup.
+On macOS, use `Cmd` in place of `Ctrl`.
 
-| Keys | Action |
+Press `Ctrl+Shift+P` to find a command by name. Type `#` to search code lists or `@` for Peppol.
+
+| Action | Keys |
 | --- | --- |
-| `Ctrl+Shift+P` | Command palette |
-| `Ctrl+O` / `Ctrl+S` / `Ctrl+Shift+S` | Open / save / save as |
-| `Ctrl+N` | New test invoice (beta) |
-| `F5` | Validate |
-| `F8` / `Shift+F8` | Next / previous finding |
-| `Ctrl+F` / `Ctrl+H` | Find / replace in the XML |
-| `Ctrl+Shift+[` / `Ctrl+Shift+]` | Collapse / expand an XML element |
-| `Ctrl+L` | Open Peppol lookup and focus its search field |
-| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Larger / smaller / normal size |
-| `Esc` | Cancel the running operation |
+| Open · create test invoice · open Peppol lookup | `Ctrl+O` · `Ctrl+N` · `Ctrl+L` |
+| Validate · next finding · previous finding | `F5` · `F8` · `Shift+F8` |
+| Find · replace in XML | `Ctrl+F` · `Ctrl+H` |
+| Collapse · expand an XML element | `Ctrl+Shift+[` · `Ctrl+Shift+]` |
+| Save changes · save as | `Ctrl+S` · `Ctrl+Shift+S` |
+| Zoom in · zoom out · reset zoom | `Ctrl+=` · `Ctrl+-` · `Ctrl+0` |
+| Cancel a running operation | `Esc` |
 
-![The command palette over an open invoice.](docs/images/command-palette.png)
-
-## Themes
-
-Convert is red in Light, Dark and Dimmed and pine green in Xmas. Validate is gold.
-Peppol lookup uses a light limestone tint in Light, midnight blue in Dark, graphite in Dimmed and pale green in Xmas. The XML editor starts at 12.6 px at 100% zoom and remembers your text size.
-
-Choose Light, Dark, Dimmed or Xmas with the button beside the window buttons, or in `Tools` > `Appearance`. Xmas lets snow fall unless you turn off `Falling snow` there. With Windows' `Animation effects` off (Settings > Accessibility > Visual effects), the app shows no falling snow and no motion.
-
-| Dark | Dimmed | Xmas |
-| --- | --- | --- |
-| ![The Dark theme.](docs/images/dark-theme.png) | ![The Dimmed theme.](docs/images/dimmed-theme.png) | ![The Xmas theme.](docs/images/christmas-theme.png) |
+For **Light**, **Dark**, **Dimmed** or **Xmas**, use the theme button in the title bar or **Tools → Appearance**. You can turn off **Falling snow** there.
 
 ## Privacy
 
-Invoices stay on your computer. The app uses the network only when you start a lookup, a Directory search or a check for updates:
+Invoice files stay on your computer. Only these actions start network requests.
 
-- **A lookup** sends the participant ID to the participant's Peppol service (SMP), and a hash of it through DNS. It also downloads certificate revocation lists over plain HTTP (port 80), as certificate authorities publish them. Those servers see your IP address, but no invoice data.
-- **A Directory search** sends your search text, the filters and the results page to directory.peppol.eu and test-directory.peppol.eu.
-- **`About` > `Check for updates`** asks github.com for the number of the newest release. It sends nothing about you, your version or your invoices; GitHub sees your IP address. The app never checks by itself and downloads nothing: a button opens the download page, or the Store page, in your browser.
+| Action | What leaves your computer |
+| --- | --- |
+| Live lookup | DNS receives a hash of the participant ID. The participant’s Peppol service (SMP) receives the ID. Certificate checks download revocation lists over plain HTTP (port 80). Those servers see your IP address. |
+| Directory search | Your search text, filters and page number go to `directory.peppol.eu` and `test-directory.peppol.eu`. |
+| Check for updates | GitHub sees your IP address. The request includes no invoice data or installed version. You choose whether to open the download page. |
 
-**Recent files** keeps the paths of your last three invoices in the app's preferences on this computer. Point at a file and click ×, or click `Clear`, to forget them.
+**Recent files** stores the last three file paths locally. Hover over a file and choose **×** to remove it from the list, or choose **Clear** to remove all three.
 
 ## Troubleshooting
 
-- **Version 2.4.0 or 2.4.1 stops responding after `Open the Store page` or a link on the About page:** that is a bug of those versions, fixed in 2.4.2. Close the app and update it in the Microsoft Store app (`Library` > `Updates`), or download the new version yourself.
-- **The JAR does not start:** run `java -version`. You need Java 25.0.5.1 or newer.
-- **"The native component of Fakt-utils could not start":** ask your administrator to allow `Fakt-utils.exe`, reinstall the app, or use the JAR.
-- **Saving fails:** the file may be open in another program, or its folder may be read-only.
-- **Every lookup fails:** a firewall may block DNS, HTTPS or port 80.
+| Problem | Try this |
+| --- | --- |
+| The JAR won’t start | Run `java -version` and check for Java 25.0.5.1 or newer. |
+| The native component won’t start | Ask your administrator to allow `Fakt-utils.exe`, reinstall the app or use the JAR. |
+| Saving fails | Close the file in other apps or use **Save as** in a writable folder. |
+| The preview shows `?` for some characters | Check **XML**. The preview supports Latin, Greek and Cyrillic. The XML keeps the original characters. |
+| Every lookup fails | Ask your administrator to check DNS, HTTPS and HTTP port 80. |
 
-**Found a problem?** [Open an issue](https://github.com/Duclevn/Fakt-utils-release/issues) with your version (see `About`) and the steps. Never attach a real invoice; use an anonymized copy.
+[Report a problem](https://github.com/Duclevn/Fakt-utils-release/issues) with your version from **About** and the steps to reproduce it. Use a fictional example. Never attach a real invoice.
 
 ## License
 
-Free for personal and commercial use under the End User License Agreement (`EULA.txt`). `THIRD-PARTY-NOTICES.txt` lists the open-source components. Both come with the app. Fakt-utils is independent and not affiliated with OpenPeppol or any standards body. Its results are not legal or tax advice.
+Free for personal and commercial use under the bundled `EULA.txt`. See `THIRD-PARTY-NOTICES.txt` for open-source components. Fakt-utils is independent of OpenPeppol and other standards bodies. Its results do not constitute legal or tax advice.
