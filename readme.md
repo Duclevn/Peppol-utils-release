@@ -4,7 +4,7 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 [Install](#install) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
 
-![Overview on the left, a validated invoice in the center and Peppol Directory results on the right, with the command palette open.](docs/images/invoice-tab.png)
+![The command palette is open over a validated invoice. Overview highlights the buyer and Peppol lookup shows a sample Test result.](docs/images/invoice-tab.png)
 
 *Press `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac) to open the command palette.*
 
@@ -38,16 +38,18 @@ Choose **File → New test invoice (beta)**. Pick a country and format. Try addi
 
 ## Peppol lookup
 
-In **XML**, select a participant ID, right-click it and choose **Peppol lookup**. Here, the app adds `9930:` from the line’s `schemeID`.
+Choose **Peppol lookup** beside **Buyer** or **Seller** in **Overview**. In **XML**, you can also right-click a selected ID and choose **Peppol lookup**.
 
-![The XML right-click menu offers Peppol lookup 9930:DE999999995 for the selected value DE999999995.](docs/images/xml-peppol-lookup.png)
+![The XML context menu adds the scheme ID to the selected value for Peppol lookup.](docs/images/xml-peppol-lookup.png)
 
-You can also open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`.
+To search without an invoice, open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`.
 
 | Look up a participant | Search the Directory |
 | --- | --- |
 | Enter a **participant ID** to check registration and supported documents live in **Production** and **Test**. | Enter a **name or VAT number** to find matches. The Directory can lag behind. Open a result to check it live. |
-| ![A participant registered in Test only.](docs/images/peppol-lookup.png) | ![Directory matches with country and Billing invoice filters.](docs/images/peppol-directory-search.png) |
+| ![Sample buyer registration in Test with the ID hidden.](docs/images/peppol-lookup.png) | ![Sample Test Directory matches with participant IDs hidden.](docs/images/peppol-directory-search.png) |
+
+*The screenshots use fictional companies and simulated Test results.*
 
 ## Privacy
 
